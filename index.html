@@ -407,6 +407,133 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
   display:none !important;
 }
 
+
+/* FIX YA MWISHO - VITENDO BAR */
+#vitendoBarJuu{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:3px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+#vitendoBarJuu button{
+  flex:1 1 0 !important;
+  width:0 !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:8px 0 !important;
+  font-size:10px !important;
+  font-weight:800 !important;
+  height:34px !important;
+  line-height:1 !important;
+  border-radius:7px !important;
+  white-space:nowrap !important;
+  box-sizing:border-box !important;
+}
+#vitendoBarJuu .material-icons-outlined{
+  display:none !important;
+}
+.material-icons-outlined{ display:none !important; }
+#vitendoBarJuu{ display:flex !important; flex-wrap:nowrap !important; gap:2px !important; width:100% !important; }
+#vitendoBarJuu button{ flex:1 1 0 !important; width:0 !important; min-width:0 !important; padding:7px 0 !important; font-size:9px !important; height:32px !important; white-space:nowrap !important; }
+/* ===== FIX BUTTON 5 - NDOGO, ZOTE ZIONEKANE - MWISHO ===== */
+#vitendoBarJuu{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:3px !important;
+  width:100% !important;
+  margin-top:6px !important;
+  box-sizing:border-box !important;
+}
+#vitendoBarJuu button{
+  flex:1 1 0 !important;
+  width:0 !important;
+  min-width:0 !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:2px 1px !important;
+  font-size:8px !important;
+  font-weight:100 !important;
+  height:30px !important;
+  line-height:1 !important;
+  border-radius:2px !important;
+  border-width:1px !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}
+/* Ficha icon ili button isipate kubwa - icon ndio ilikuwa inazifanya kubwa */
+#vitendoBarJuu .material-icons-outlined{
+  display:none !important;
+}
+/* Na hizi za ndani pia - PUNGUZA / CHENJI / UZA SASA wa KIKAPU na PENDING */
+.kikapuMiniBar{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:3px !important;
+  width:100% !important;
+}
+.kikapuMiniBar button{
+  flex:1 1 0 !important;
+  width:0 !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:6px 1px !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  height:32px !important;
+  line-height:1.1 !important;
+  white-space:nowrap !important;
+  box-sizing:border-box !important;
+}
+/* ===== VITENDO BAR - JUU, MSTARI MMOJA, KAMA PICHA ===== */
+#vitendoBarJuu{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:2px;
+  width:100%;
+  background:white;
+  border:1px solid #E5E7EB;
+  border-radius:10px;
+  padding:6px 3px;
+  margin:6px 0 0 0;
+  box-sizing:border-box;
+}
+#vitendoBarJuu button{
+  flex:1 1 0;
+  width:0;
+  min-width:0;
+  margin:0;
+  padding:4px 0;
+  background:none !important;
+  border:none !important;
+  box-shadow:none !important;
+  color:#666 !important;
+  font-size:9px !important;
+  font-weight:700 !important;
+  height:38px !important;
+  line-height:1 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:1px !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}
+#vitendoBarJuu .navIcon{ font-size:16px !important; line-height:1 !important; display:block !important; }
+#vitendoBarJuu .navLabel{ font-size:9px !important; line-height:1 !important; display:block !important; }
+/* UZA - katikati, bluu, lakini bado juu, kwenye mstari huo huo */
+#vitendoBarJuu #btnUza{
+  background:#2563EB !important;
+  color:white !important;
+  border-radius:8px !important;
+  height:38px !important;
+}
+#vitendoBarJuu #btnUza .navLabel{ color:white !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff4081">
@@ -435,13 +562,14 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
 <div id="catBarUza" class="catBar"></div>
 <div id="bidhaaGridUza" class="bidhaaGrid"></div>
 
-<div id="vitendoBarJuu" class="vitendoBar" style="display:none;">
-<button id="btnHela" onclick="funguaPanel('hela')"><span class="material-icons-outlined">payments</span> CHENJI</button>
-<button id="btnPunguza" onclick="funguaPanel('punguza')"><span class="material-icons-outlined">local_fire_department</span> PUNGUZA</button>
-<button id="btnKikapu" onclick="funguaPanel('kikapu')"><span class="material-icons-outlined">shopping_basket</span> KIKAPU</button>
-<button onclick="document.getElementById('pendingJinaBox').style.display='block'" style="background:#EF6C00"><span class="material-icons-outlined">hourglass_top</span> PENDING</button>
-<button id="btnUza" class="btnUzaMoja" onclick="uzaNjePekee()"><span class="material-icons-outlined">shopping_cart</span> UZA</button>
+<div id="vitendoBarJuu" style="display:none;">
+<button id="btnHela" onclick="funguaPanel('hela')"><span class="navIcon">💵</span><span class="navLabel">CHENJI</span></button>
+<button id="btnPunguza" onclick="funguaPanel('punguza')"><span class="navIcon">🔥</span><span class="navLabel">PUNGUZA</span></button>
+<button id="btnUza" class="btnUzaMoja" onclick="uzaNjePekee()"><span class="navIcon">+</span><span class="navLabel">UZA</span></button>
+<button id="btnKikapu" onclick="funguaPanel('kikapu')"><span class="navIcon">🧺</span><span class="navLabel">KIKAPU</span></button>
+<button onclick="document.getElementById('pendingJinaBox').style.display='block'"><span class="navIcon">⏳</span><span class="navLabel">PENDING</span></button>
 </div>
+
 
 <!-- ===== PENDING - OPEN - ADD BIDHAA NYINGI KABLA YA WEKA PENDING ===== -->
 <!-- ===== PENDING - MFUPI - WEKA PENDING MOJA KWA MOJA ===== -->
@@ -1443,7 +1571,7 @@ function onyeshaMafutaJuu(){ var b=bidhaaIliyochaguliwa(); document.getElementBy
 document.getElementById('jinaMafutaJuu').innerText=b?b.jina.toUpperCase():"MAFUTA";
 
  var kidogo=pataKipimoKidogo(b)||"MILLS"; var kubwa=pataKipimoKikubwa(b)||"NDOO";
-var st=document.getElementById('stockMafutaJuu'); if(st&&b){ if(niDagaaBidhaa(b)) st.innerText="STOCK: "+elezaGramu(b.idadi)+" | Bei "+kidogo+" 1: "+b.kuza+"/= | "+kubwa+" 1: "+(b.kuza*1000).toLocaleString()+"/="; else st.innerText="STOCK: "+formatStock(b)+" | Bei "+kidogo+" 1: "+b.kuza+"/= (Nunua "+b.nunua+"/=)"; }
+var st=document.getElementById('stockMafutaJuu'); if(st&&b){ if(niDagaaBidhaa(b)) st.innerText=""+elezaGramu(b.idadi)+" | Bei "+kidogo+" 1: "+b.kuza+"/= | "+kubwa+" 1: "+(b.kuza*1000).toLocaleString()+"/="; else st.innerText=""+formatStock(b)+" | Bei "+kidogo+" 1: "+b.kuza+"/= (Nunua "+b.nunua+"/=)"; }
 
 var lab1=document.getElementById('labelMafutaIdadi'); if(lab1) lab1.innerText="Idadi kwa "+kidogo;
 var lab2=document.getElementById('labelMafutaHela'); if(lab2) lab2.innerText="Hela - "+kidogo+" ngapi?";
@@ -1455,7 +1583,7 @@ function onyeshaIdadiJuu(){
 
   var b=bidhaaIliyochaguliwa(); document.getElementById('bidhaaGridUza').style.display="none"; document.getElementById('mafutaJuu').style.display="none"; document.getElementById('idadiJuu').style.display="block"; document.getElementById('jinaBidhaaJuu').innerText=b?b.jina.toUpperCase():"BIDHAA"; document.getElementById('kipimoLabelJuu').innerText=pataKipimoKidogo(b); 
 
-if(b) document.getElementById('beiInfoJuu').innerText="Bei: "+b.kuza.toLocaleString()+"/= kwa "+pataKipimoKidogo(b)+" 1 | Baki: "+formatStock(b); var st=document.getElementById('stockInfoJuu');
+if(b) document.getElementById('beiInfoJuu').innerText="Bei: "+b.kuza.toLocaleString()+"/= kwa "+pataKipimoKidogo(b)+" 1 "
 
  if(st&&b) st.innerText="STOCK: "+formatStock(b); onyeshaVitendoJuu(); rudishaFaidaDefault();
  }
