@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <title>MANGI BIZ V9 - WAWILI LIVE</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -534,6 +535,52 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
   height:38px !important;
 }
 #vitendoBarJuu #btnUza .navLabel{ color:white !important; }
+
+/* ===== BIDHAA NDANI YA CATEGORY - 4 KWA MSTARI, NDOGO, ZOTE ZIONEKANE ===== */
+#bidhaaGridUza{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0,1fr)) !important;
+  gap:3px !important;
+  margin:4px 0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+#bidhaaGridUza .bidhaaBtn{
+  min-width:0 !important;
+  width:100% !important;
+  min-height:32px !important;
+  height:32px !important;
+  padding:4px 2px !important;
+  font-size:10px !important;
+  line-height:1 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  word-break:break-word !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}
+#bidhaaGridUza .bidhaaBtn b{
+  font-size:10px !important;
+  line-height:1 !important;
+  font-weight:700 !important;
+  word-break:break-word !important;
+  white-space:normal !important;
+  display:block !important;
+}
+
+/* ===== UZA - KAMA KWENYE PICHA - POPPINS BOLD ===== */
+#btnUza, #vitendoBarJuu button:nth-child(3),
+#btnUza *, #vitendoBarJuu button:nth-child(3) *{
+  font-family:'Poppins', sans-serif !important;
+  font-weight:700 !important;
+  letter-spacing:1px !important;
+  font-size:13px !important;
+  line-height:1 !important;
+  transform:none !important;
+  text-transform:uppercase !important;
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff4081">
@@ -567,7 +614,7 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
 <button id="btnPunguza" onclick="funguaPanel('punguza')"><span class="navIcon">🔥</span><span class="navLabel">PUNGUZA</span></button>
 <button id="btnUza" class="btnUzaMoja" onclick="uzaNjePekee()"><span class="navIcon">+</span><span class="navLabel">UZA</span></button>
 <button id="btnKikapu" onclick="funguaPanel('kikapu')"><span class="navIcon">🧺</span><span class="navLabel">KIKAPU</span></button>
-<button onclick="document.getElementById('pendingJinaBox').style.display='block'"><span class="navIcon">⏳</span><span class="navLabel">PENDING</span></button>
+<button onclick="funguaFungaPending()"><span class="navIcon">⏳</span><span class="navLabel">PENDING</span></button>
 </div>
 
 
@@ -1982,9 +2029,9 @@ function render(){ try{
       btn.className='bidhaaBtn'+(b.idadi<=0?' isha':'');
       btn.onclick=function(){ chaguaBidhaa(x.idx); };
       if(niMafutaBidhaa(b)){
-        btn.innerHTML="<b>"+b.jina+"</b><small>"+b.kuza.toLocaleString()+"/= kwa "+pataKipimoKidogo(b)+" 1 | Baki "+formatStock(b)+"<br>"+pataKipimoKidogo(b)+" / "+pataKipimoKikubwa(b)+" | Bei: "+pataBeiZaBidhaa(b).join(', ')+"</small>";
+        btn.innerHTML="<b>"+b.jina+"</b>";
       } else {
-        btn.innerHTML="<b>"+b.jina+"</b><small>"+b.kuza.toLocaleString()+"/= | Baki "+formatStock(b)+"<br>"+pataKipimoKidogo(b)+" / "+pataKipimoKikubwa(b)+"</small>";
+         btn.innerHTML="<b>"+b.jina+"</b>";
       }
       grid.appendChild(btn);
     });
@@ -2472,6 +2519,18 @@ function rudiKwenyeCategoryMuhimu(){
   categoryKutokaMuhimu="";
   bidhaaIliyochaguliwaIdx=-1;
   render();
+}
+
+// ===== PENDING - FUNGUA / FUNGA KAMA WENZIE =====
+function funguaFungaPending(){
+  var box = document.getElementById('pendingJinaBox');
+  if(!box) return;
+  if(box.style.display === 'block'){
+    box.style.display = 'none';
+  } else {
+    if(typeof fungaPanelZote === 'function') fungaPanelZote();
+    box.style.display = 'block';
+  }
 }
 
 </script>
