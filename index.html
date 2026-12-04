@@ -613,7 +613,7 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
 <button id="btnHela" onclick="funguaPanel('hela')"><span class="navIcon">💵</span><span class="navLabel">CHENJI</span></button>
 <button id="btnPunguza" onclick="funguaPanel('punguza')"><span class="navIcon">🔥</span><span class="navLabel">PUNGUZA</span></button>
 <button id="btnUza" class="btnUzaMoja" onclick="uzaNjePekee()"><span class="navIcon">+</span><span class="navLabel">UZA</span></button>
-<button id="btnKikapu" onclick="funguaPanel('kikapu')"><span class="navIcon">🧺</span><span class="navLabel">KIKAPU</span></button>
+<button id="btnKikapu" onclick="bonyezaKikapu()"><span class="navIcon">🧺</span><span class="navLabel">KIKAPU</span></button>
 <button onclick="funguaFungaPending()"><span class="navIcon">⏳</span><span class="navLabel">PENDING</span></button>
 </div>
 
@@ -696,7 +696,7 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
     <div id="mtejaWaKikapuSasa" style="text-align:center;font-weight:bold;background:white;padding:4px;border-radius:6px;margin-top:4px">Mteja wa sasa: - (Hakuna jina)</div>
   </div>
 
-<button class="btnBlue" onclick="wekaKikapu()">➕ WEKA KWENYE KIKAPU</button>
+
 <div class="kikapuBox">
 <div id="orodhaKikapu"><small>Kikapu kiko wazi</small></div>
 <div id="jumlaKikapu" style="font-weight:bold"></div>
@@ -1105,6 +1105,20 @@ function renderCategoryList(){ var div=document.getElementById('orodhaCategory')
 function ongezaCategory(){ var jina=document.getElementById('jinaCategoryMpya').value.trim().toUpperCase(); if(!jina) return; categories.push(jina); save(); }
 function futaCategory(i){ if(!confirm('Ufute?')) return; categories.splice(i,1); save(); }
 function funguaPanel(jina){ var panels={'hela':'panelHela','punguza':'panelPunguza','kikapu':'panelKikapu'}; if(panelIliyofunguka==jina){ document.getElementById(panels[jina]).classList.remove('show'); panelIliyofunguka=""; return; } for(var k in panels) document.getElementById(panels[k]).classList.remove('show'); document.getElementById(panels[jina]).classList.add('show'); panelIliyofunguka=jina; hesabuChenchi(); }
+
+// ===== MPYA - KIKAPU NDIO SASA KINAWEKA BIDHAA =====
+// Kama umechagua bidhaa, KIKAPU kitaipokea. Kama huchagua chochote, KIKAPU kinafunguka tu kama kawaida.
+// ===== KIKAPU - UKIBONYEZA, BIDHAA INAINGIA KIMYA, KIKAPU KINABAKI KIMEFUNGA =====
+function bonyezaKikapu(){
+  // 1. Kama UMECHAGUA bidhaa - Iingize KIMYA, USIFUNGUE KIKAPU
+  if(!hakunaBidhaa()){
+    wekaKikapu(); // Inaweka kimya, haifungui, haina alert
+    return; // Tunamaliza hapa - KIKAPU kinabaki kimefunga
+  }
+  // 2. Kama HUJACHAGUA bidhaa - Ndipo unafungua KIKAPU kuona zilizomo
+  // Kwa sababu hakuna bidhaa ya kuingiza, sasa tunafungua ili uone
+  funguaPanel('kikapu');
+}
 function fungaPanelZote(){ ['panelHela','panelPunguza','panelKikapu'].forEach(function(id){ document.getElementById(id).classList.remove('show'); }); panelIliyofunguka=""; }
 // ===== MPYA - UZA WA NJE HAUUGUSI KIKAPU =====
 // Hii ni ya button ya NJE tu - inauza bidhaa uliyochagua sasa TU, hata kama KIKAPU kina bidhaa 10
@@ -1636,6 +1650,9 @@ if(b) document.getElementById('beiInfoJuu').innerText="Bei: "+b.kuza.toLocaleStr
  }
 function rudiKwenyeBidhaa(){ bidhaaIliyochaguliwaIdx=-1; onyeshaBidhaaGrid(); fungaPanelZote(); fichaVitendoJuu(); safishaPunguzo(); render(); }
 
+// ===== FIX - IDADI BY DEFAULT INAHESABU JUMLA MARA MOJA =====
+// ===== FIX YA UHAKIKA - MCHELE 2000 ROBO = 500 MARA MOJA =====
+
 function chaguaBidhaa(idx){ if(!bidhaa[idx]) return; if(bidhaa[idx].idadi<=0){ alert('IMEISHA!'); return; } bidhaaIliyochaguliwaIdx=idx; safishaPunguzo(); rudishaChiniDefault(); var b=bidhaa[idx]; if(niMafutaBidhaa(b) || niBidhaaYaBei(b)){ onyeshaMafutaJuu(); } else { var anza=pataIdadiAnza(b); document.getElementById('idadiUza').value=anza; document.getElementById('idadiUzaJuu').value=anza; onyeshaIdadiJuu(); andikaRoboBilaKusafisha(); } hesabuChenchi(); sasishaRudiChini(); }
 
 
@@ -1651,6 +1668,7 @@ function badiliRobo(){ var v=+document.getElementById('idadiUza').value; if(!v) 
 function badiliRoboJuu(){ var v=+document.getElementById('idadiUzaJuu').value; if(!v) return; document.getElementById('idadiUza').value=v; andikaRobo(); }
 function ongezaRobo(){ var b=bidhaaIliyochaguliwa(); var hatua=b?pataHatua(b):0.25; wekaIdadi(Math.round((pataIdadi()+hatua)*100)/100); andikaRobo(); }
 function punguzaRobo(){ var b=bidhaaIliyochaguliwa(); var hatua=b?pataHatua(b):0.25; var anza=b?pataIdadiAnza(b):0.25; if(pataIdadi()<=anza) return; wekaIdadi(Math.round((pataIdadi()-hatua)*100)/100); andikaRobo(); }
+
 function rudishaChiniDefault(){ try{ document.getElementById('helaAliyotoa').value=""; document.getElementById('helaAliyotoaInput').value=""; document.getElementById('helaMafuta').value=""; document.getElementById('idadiMafuta').value=1; var b=bidhaaIliyochaguliwa(); var anza=b?pataIdadiAnza(b):0.25; document.getElementById('idadiUza').value=anza; document.getElementById('idadiUzaJuu').value=anza; }catch(e){} }
 function wekaHelaMafuta(kiasi, btn){
   safishaPunguzo();
@@ -1724,11 +1742,23 @@ function hesabuMafuta(){
   // ===== HII NDIO ILIKUWA INAKOSEKANA - sasa inarudisha kama hesabuPunguzo =====
   return {beiMpya:jm/mills||b.kuza, jumlaMpya:jm, faidaMpya:fm, punguzo:pz, idadi:mills, jinaIdadi:jinaIdadi, helaMoja:kiasi};
 }
+// ===== HESABU SIMPLE TU - BEI YA KUUZA x IDADI =====
+function hesabuPunguzo(){
+  if(hakunaBidhaa()) return null;
+  var b = bidhaaIliyochaguliwa(); // Bidhaa uliyochagua - mfano MCHELE
+  var idadi = +document.getElementById('idadiUzaJuu').value || +document.getElementById('idadiUza').value || 0.25; // 0.25
+  var jumla = Math.round(b.kuza * idadi); // 2000 x 0.25 = 500
+  var faida = Math.round((b.kuza - (b.nunua||0)) * idadi);
 
+  // Andika pale kwenye mstari wa IDADI
+  document.getElementById('jumlaHarakaJuu').innerText = "= " + jumla.toLocaleString() + "/=";
+  document.getElementById('jumlaHaraka').innerText = "= " + jumla.toLocaleString() + "/=";
+  var fd = document.getElementById('faidaDisplayJuu');
+  if(fd) fd.innerHTML = "FAIDA: " + faida.toLocaleString() + "/=";
 
-function hesabuPunguzo(){ if(niKuuzaKwaBeiIliyochaguliwa()) return hesabuMafuta();
+  return {beiMpya:b.kuza, jumlaMpya:jumla, faidaMpya:faida, punguzo:0, idadi:idadi, jinaIdadi:jinaKamiliKwaKipimo(b, idadi)};
+}
 
-if(hakunaBidhaa()) return null; var b=bidhaaIliyochaguliwa(); var idadi=pataIdadi(); var pz=+document.getElementById('punguzo').value||0; var jumlaKabla=Math.round(b.kuza*idadi); var jm=Math.max(0, jumlaKabla - pz); var beiNunuaJumla=Math.round(b.nunua*idadi); var faidaKabla=jumlaKabla - beiNunuaJumla; var fm=faidaKabla - pz; var bm=idadi>0 ? (jm/idadi) : b.kuza; document.getElementById('jumlaHaraka').innerText="= "+jm.toLocaleString()+"/="; document.getElementById('jumlaHarakaJuu').innerText="= "+jm.toLocaleString()+"/="; var divP=document.getElementById('matokeoPunguzo'); if(divP){ if(pz>0) divP.innerHTML="Kabla: "+jumlaKabla.toLocaleString()+"/= | Punguzo: -"+pz.toLocaleString()+"/= | Kulipa: "+jm.toLocaleString()+"/= | Faida: "+fm.toLocaleString()+"/="; else divP.innerHTML=""; } onyeshaFaida(fm, jm, beiNunuaJumla, jinaKamiliKwaKipimo(b, idadi)); hesabuChenchi(); return {beiMpya:bm,jumlaMpya:jm,faidaMpya:fm,punguzo:pz,idadi:idadi,jinaIdadi:jinaKamiliKwaKipimo(b,idadi)}; }
 // ===== KIKAPU - WATEJA WENGI - MPYA =====
 let jinaMtejaKikapu = ""; // Mteja gani tunamwekea bidhaa sasa
 
@@ -1754,19 +1784,21 @@ function safishaJinaKikapu(){
 }
 
 // ===== WEKA KIKAPU - SASA INAWEKA NA JINA LA MTEJA =====
+// ===== WEKA KIKAPU - KIMYA KIMYA - HAKIFUNGUKI, HAKUNA ALERT =====
 function wekaKikapu(){
-  if(hakunaBidhaa()) return alert('Chagua bidhaa!');
+  if(hakunaBidhaa()) return;
   var b=bidhaa[bidhaaIliyochaguliwaIdx];
   var calc;
-if(niKuuzaKwaBei(b)){ calc=hesabuMafuta(); }
+  if(niKuuzaKwaBei(b)){ calc=hesabuMafuta(); }
   else calc=hesabuPunguzo();
-  // ===== MPYA - Chukua jina la mteja - kama hakuandika, tunamwita MTEJA =====
+  if(!calc || !calc.idadi) return;
   var jinaMteja = pataJinaMtejaKikapu();
   kikapu.push({jina:b.jina, idadi:calc.idadi, jinaIdadi:calc.jinaIdadi, bei:calc.beiMpya, jumla:calc.jumlaMpya, faida:calc.faidaMpya, punguzo:calc.punguzo, idx:bidhaaIliyochaguliwaIdx, helaMoja:calc.helaMoja, category:pataCategoryYaBidhaa(b), jinaMteja:jinaMteja});
   onyeshaKikapu();
   bidhaaIliyochaguliwaIdx=-1; onyeshaBidhaaGrid(); fichaVitendoJuu(); safishaPunguzo(); sasishaButtonZaUza();
-  if(panelIliyofunguka!="kikapu"){ funguaPanel('kikapu'); }
-  alert('✅ Imewekwa kwenye KIKAPU ya '+jinaMteja+' - '+b.jina+' '+calc.jinaIdadi);
+  // ❌ TUMEONDOA HIZI MBILI - Ndizo zilizokuwa zinakusumbua
+  // if(panelIliyofunguka!="kikapu"){ funguaPanel('kikapu'); } // <-- KIKAPU KISIFUNGUKA
+  // alert('✅ Imewekwa...'); // <-- HAKUNA ALERT
 }
 function onyeshaKikapu(){
   var div=document.getElementById('orodhaKikapu');
