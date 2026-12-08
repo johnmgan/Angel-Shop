@@ -3,587 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <title>MANGI BIZ V9 - WAWILI LIVE</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f2f2f2;padding:6px}
-.header{background:#1A7A3A;color:white;text-align:center;padding:12px;border-radius:10px;font-weight:bold;font-size:19px}
-.card{background:white;padding:8px;border-radius:10px;margin-top:6px}
-.card h3{margin:0 0 5px;color:#1A7A3A;font-size:16px}
-input,select{width:100%;padding:9px;margin:4px 0;border:2px solid #1A7A3A;border-radius:8px;background:#fff;font-size:15px}
-button{width:100%;padding:10px;border:none;border-radius:8px;background:#1A7A3A;color:white;font-weight:bold;font-size:15px;margin-top:6px;cursor:pointer}
-.btn2{background:#222}.btnRed{background:#d32f2f}.btnOrange{background:#EF6C00}.btnBlue{background:#1565C0}
-.item{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee}
+body{margin:0;background:#FFFFFF;color:#000000;padding:6px}
+.header{background:#FFFFFF;color:#000000;text-align:center;padding:12px;border-radius:10px;font-weight:bold;font-size:19px;border:2px solid #1565C0}
+.card{background:#FFFFFF;color:#000000;padding:8px;border-radius:10px;margin-top:6px;border:1px solid #DDDDDD}
+.card h3{margin:0 0 5px;color:#000000;font-size:16px}
+input,select{width:100%;padding:9px;margin:4px 0;border:2px solid #1565C0;border-radius:8px;background:#FFFFFF;color:#000000;font-size:15px}
+button{width:100%;padding:10px;border:none;border-radius:8px;background:#1565C0;color:#FFFFFF;font-weight:bold;font-size:15px;margin-top:6px;cursor:pointer}
+.btn2,.btnRed,.btnOrange,.btnBlue{background:#1565C0 !important;color:#FFFFFF !important}
+.item{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #EEEEEE;color:#000000}
 .tabs{display:flex;gap:4px;margin-top:6px}
-.tabs button{background:#ddd;color:#333;width:auto;padding:8px 10px;font-size:13px;cursor:pointer;margin:0}
-.tabs button.active{background:#1A7A3A;color:white}
-small{color:#666}
-.deniBox{background:#FFF3E0;padding:7px;border-radius:8px;margin-top:5px;font-weight:bold;font-size:14px}
-.ripotiBox{background:#E8F5E9;padding:10px;border-radius:10px;margin-top:6px}
-.punguzoBox{background:#FFF8E1;padding:8px;border-radius:8px;margin-top:6px;border:2px dashed #EF6C00}
+.tabs button{background:#FFFFFF;color:#000000;width:auto;padding:8px 10px;font-size:13px;cursor:pointer;margin:0;border:2px solid #1565C0}
+.tabs button.active{background:#1565C0;color:#FFFFFF}
+small{color:#000000}
+.deniBox{background:#FFFFFF;padding:7px;border-radius:8px;margin-top:5px;font-weight:bold;font-size:14px;border:1px solid #DDDDDD;color:#000000}
+.ripotiBox{background:#FFFFFF;padding:10px;border-radius:10px;margin-top:6px;border:1px solid #DDDDDD;color:#000000}
+.punguzoBox{background:#FFFFFF;padding:8px;border-radius:8px;margin-top:6px;border:2px dashed #1565C0;color:#000000}
 .roboBox{display:flex;align-items:center;gap:5px;margin:5px 0}
-.roboBox button{width:44px;padding:8px;font-size:20px;margin:0;flex-shrink:0}
-.roboBox button.minus{background:#d32f2f}
-.roboInput{flex:1;text-align:center;background:#E8F5E9;border:2px solid #1A7A3A;border-radius:8px;padding:8px;font-size:19px;font-weight:bold;margin:0;min-width:60px}
-.jumlaHaraka{background:#1565C0;color:white;font-weight:bold;font-size:14px;padding:8px 6px;border-radius:8px;white-space:nowrap;min-width:80px;text-align:center}
-.kikapuBox{background:#E3F2FD;padding:8px;border-radius:8px;margin-top:6px;border:2px solid #1565C0}
-.kikapuItem{display:flex;justify-content:space-between;padding:6px;background:white;border-radius:6px;margin:4px 0}
+.roboBox button{width:44px;padding:8px;font-size:20px;margin:0;flex-shrink:0;background:#1565C0;color:#FFFFFF}
+.roboBox button.minus{background:#1565C0}
+.roboInput{flex:1;text-align:center;background:#FFFFFF;border:2px solid #1565C0;border-radius:8px;padding:8px;font-size:19px;font-weight:bold;margin:0;min-width:60px;color:#000000}
+.jumlaHaraka{background:#1565C0;color:#FFFFFF;font-weight:bold;font-size:14px;padding:8px 6px;border-radius:8px;white-space:nowrap;min-width:80px;text-align:center}
+.kikapuBox{background:#FFFFFF;padding:8px;border-radius:8px;margin-top:6px;border:2px solid #1565C0;color:#000000}
+.kikapuItem{display:flex;justify-content:space-between;padding:6px;background:#FFFFFF;border-radius:6px;margin:4px 0;border:1px solid #DDDDDD;color:#000000}
 .mafutaGrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:4px;margin:6px 0}
-.mafutaGrid button{background:#EF6C00;margin:0;padding:12px 2px;font-size:15px}
-.mafutaGrid button.active{background:#1A7A3A}
+.mafutaGrid button{background:#1565C0;margin:0;padding:12px 2px;font-size:15px;color:#FFFFFF}
+.mafutaGrid button.active{background:#000000}
 .mafutaIdadiBox{display:flex;align-items:center;gap:5px;margin:6px 0}
-.mafutaIdadiBox button{width:44px;padding:8px;font-size:20px;margin:0;flex-shrink:0;background:#EF6C00}
-.mafutaIdadiBox button.minus{background:#d32f2f}
-.mafutaIdadiInput{flex:1;text-align:center;background:#fff;border:2px solid #EF6C00;border-radius:8px;padding:8px;font-size:19px;font-weight:bold;margin:0;min-width:50px}
-.chenchiBox{background:#E8F5E9;border:2px solid #1A7A3A;border-radius:8px;padding:8px;margin-top:6px}
+.mafutaIdadiBox button{width:44px;padding:8px;font-size:20px;margin:0;flex-shrink:0;background:#1565C0;color:#FFFFFF}
+.mafutaIdadiBox button.minus{background:#1565C0}
+.mafutaIdadiInput{flex:1;text-align:center;background:#FFFFFF;border:2px solid #1565C0;border-radius:8px;padding:8px;font-size:19px;font-weight:bold;margin:0;min-width:50px;color:#000000}
+.chenchiBox{background:#FFFFFF;border:2px solid #1565C0;border-radius:8px;padding:8px;margin-top:6px;color:#000000}
 .helaGrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr;gap:3px;margin:6px 0}
-.helaGrid button{background:#1A7A3A;margin:0;padding:7px 2px;font-size:11px}
-.helaGrid button.active{background:#EF6C00}
+.helaGrid button{background:#1565C0;margin:0;padding:7px 2px;font-size:11px;color:#FFFFFF}
+.helaGrid button.active{background:#000000}
 .bidhaaGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
-.bidhaaBtn{background:#f1f1f1;color:#222;margin:0;padding:10px 4px;font-size:13px;border:2px solid #ddd;line-height:1.2;min-height:58px}
-.bidhaaBtn b{font-size:14px;color:#1A7A3A;display:block}
-.bidhaaBtn small{font-size:11px;color:#555}
-.bidhaaBtn.active{background:#1A7A3A;color:white;border-color:#1A7A3A}
-.bidhaaBtn.active b{color:white}
-.bidhaaBtn.active small{color:#E8F5E9}
-.bidhaaBtn.isha{background:#FFEBEE;color:#999;border-color:#ffcdd2}
+.bidhaaBtn{background:#FFFFFF;color:#000000;margin:0;padding:10px 4px;font-size:13px;border:2px solid #1565C0;line-height:1.2;min-height:58px}
+.bidhaaBtn b{font-size:14px;color:#000000;display:block}
+.bidhaaBtn small{font-size:11px;color:#000000}
+.bidhaaBtn.active{background:#1565C0;color:#FFFFFF;border-color:#1565C0}
+.bidhaaBtn.active b{color:#FFFFFF}
+.bidhaaBtn.active small{color:#FFFFFF}
+.bidhaaBtn.isha{background:#FFFFFF;color:#999999;border-color:#DDDDDD}
 .bidhaaGrid.muhimuGrid{grid-template-columns:1fr 1fr 1fr 1fr;gap:3px}
-.bidhaaBtn.muhimuBtn{padding:8px 2px;min-height:36px;font-size:12px;font-weight:bold;background:#FFF8E1;border:2px solid #EF6C00;color:#222;line-height:1}
-.bidhaaBtn.muhimuBtn b{font-size:12px;color:#222}
-.bidhaaBtn.muhimuBtn.isha{background:#FFEBEE;color:#999;border-color:#ffcdd2}
-.mafutaJuu{background:#FFF3E0;border:2px solid #EF6C00;border-radius:10px;padding:8px;margin:6px 0;display:none}
-.idadiJuu{background:#E8F5E9;border:2px solid #1A7A3A;border-radius:10px;padding:8px;margin:6px 0;display:none}
+.bidhaaBtn.muhimuBtn{padding:8px 2px;min-height:36px;font-size:12px;font-weight:bold;background:#FFFFFF;border:2px solid #1565C0;color:#000000;line-height:1}
+.bidhaaBtn.muhimuBtn b{font-size:12px;color:#000000}
+.bidhaaBtn.muhimuBtn.isha{background:#FFFFFF;color:#999999;border-color:#DDDDDD}
+.mafutaJuu{background:#FFFFFF;border:2px solid #1565C0;border-radius:10px;padding:8px;margin:6px 0;display:none;color:#000000}
+.idadiJuu{background:#FFFFFF;border:2px solid #1565C0;border-radius:10px;padding:8px;margin:6px 0;display:none;color:#000000}
 .vitendoBar{display:flex;gap:4px;margin-top:8px}
-.vitendoBar button{flex:1;margin:0;padding:10px 2px;font-size:12px;border-radius:8px;background:#eee;color:#222;border:2px solid #ddd}
-.vitendoBar button.active{background:#1A7A3A;color:white;border-color:#1A7A3A}
-.vitendoBar button.btnUzaMoja{background:#222;color:white;border-color:#222}
+.vitendoBar button{flex:1;margin:0;padding:10px 2px;font-size:12px;border-radius:8px;background:#1565C0;color:#FFFFFF;border:2px solid #1565C0}
+.vitendoBar button.active{background:#000000;color:#FFFFFF;border-color:#000000}
+.vitendoBar button.btnUzaMoja{background:#1565C0;color:#FFFFFF;border-color:#1565C0}
 .panelVitendo{display:none;margin-top:6px}
 .panelVitendo.show{display:block}
 .kikapuMiniBar{display:flex;gap:4px;margin-top:6px}
-.kikapuMiniBar button{flex:1;margin:0;padding:10px 2px;font-size:12px;border-radius:8px;background:#eee;color:#222;border:2px solid #ddd}
-.kikapuMiniBar button.active{background:#EF6C00;color:white;border-color:#EF6C00}
-.kikapuMiniBar button.btnUzaKikapu{background:#222;color:white;border-color:#222}
+.kikapuMiniBar button{flex:1;margin:0;padding:10px 2px;font-size:12px;border-radius:8px;background:#1565C0;color:#FFFFFF;border:2px solid #1565C0}
+.kikapuMiniBar button.active{background:#000000;color:#FFFFFF;border-color:#000000}
+.kikapuMiniBar button.btnUzaKikapu{background:#1565C0;color:#FFFFFF;border-color:#1565C0}
 .miniPanel{display:none;margin-top:6px}
 .miniPanel.show{display:block}
 .modalOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:9999;padding:15px}
 .modalOverlay.show{display:flex}
-.modalBox{background:white;border-radius:14px;padding:16px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto}
+.modalBox{background:#FFFFFF;color:#000000;border-radius:14px;padding:16px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto}
 .modalBtns{display:flex;gap:8px;margin-top:12px}
 .modalBtns button{flex:1;padding:13px;font-size:16px}
 .catBar{display:flex;gap:4px;overflow-x:auto;padding:4px 0;margin:6px 0;white-space:nowrap}
-.catBar button{width:auto;padding:8px 12px;font-size:12px;margin:0;background:#eee;color:#222;border:2px solid #ddd;flex-shrink:0}
-.catBar button.active-cat{background:#EF6C00;color:white;border-color:#EF6C00}
-.catBar button.muhimuBtn{background:#FFD700;color:#222;border-color:#EF6C00;font-weight:bold}
-.catBar button.muhimuBtn.active-cat{background:#EF6C00;color:white}
-.catBox{background:#FFF8E1;border:2px dashed #EF6C00;padding:8px;border-radius:8px;margin-top:8px}
-.catItem{display:flex;justify-content:space-between;align-items:center;padding:7px;background:white;border-radius:6px;margin:4px 0}
-.catKadi{background:white;border-radius:10px;padding:10px;margin:6px 0;border-left:6px solid #1A7A3A}
-.viewBox{background:#E3F2FD;border:2px solid #1565C0;border-radius:10px;padding:8px;margin-top:8px}
-.viewItem{background:white;border-radius:8px;padding:8px;margin:5px 0}
-.searchBox{display:flex;gap:4px;margin:6px 0;background:white;padding:4px;border-radius:10px}
-.searchBox input{flex:1;font-size:16px;padding:11px;border:2px solid #1A7A3A;background:#FFFDE7;margin:0}
-.searchBox button{width:44px;padding:8px;margin:0;background:#d32f2f;font-size:16px}
-.searchInfo{font-size:12px;color:#1565C0;font-weight:bold;text-align:center;margin:2px 0}
-.liveBox{background:#E8F5E9;border:2px solid #1A7A3A;border-radius:8px;padding:6px;margin:4px 0;text-align:center;font-weight:bold;font-size:13px}
-.liveDot{display:inline-block;width:10px;height:10px;background:#00E676;border-radius:50%;margin-right:4px;animation:blink 1s infinite}
+.catBar button{width:auto;padding:8px 12px;font-size:12px;margin:0;background:#FFFFFF;color:#000000;border:2px solid #1565C0;flex-shrink:0}
+.catBar button.active-cat{background:#1565C0;color:#FFFFFF;border-color:#1565C0}
+.catBar button.muhimuBtn{background:#FFFFFF;color:#000000;border-color:#1565C0;font-weight:bold}
+.catBar button.muhimuBtn.active-cat{background:#1565C0;color:#FFFFFF}
+.catBox{background:#FFFFFF;border:2px dashed #1565C0;padding:8px;border-radius:8px;margin-top:8px;color:#000000}
+.catItem{display:flex;justify-content:space-between;align-items:center;padding:7px;background:#FFFFFF;border-radius:6px;margin:4px 0;color:#000000}
+.catKadi{background:#FFFFFF;border-radius:10px;padding:10px;margin:6px 0;border-left:6px solid #1565C0;color:#000000}
+.viewBox{background:#FFFFFF;border:2px solid #1565C0;border-radius:10px;padding:8px;margin-top:8px;color:#000000}
+.viewItem{background:#FFFFFF;border-radius:8px;padding:8px;margin:5px 0;color:#000000}
+.searchBox{display:flex;gap:4px;margin:6px 0;background:#FFFFFF;padding:4px;border-radius:10px;border:1px solid #DDDDDD}
+.searchBox input{flex:1;font-size:16px;padding:11px;border:2px solid #1565C0;background:#FFFFFF;margin:0;color:#000000}
+.searchBox button{width:44px;padding:8px;margin:0;background:#1565C0;font-size:16px;color:#FFFFFF}
+.searchInfo{font-size:12px;color:#000000;font-weight:bold;text-align:center;margin:2px 0}
+.liveBox{background:#FFFFFF;border:2px solid #1565C0;border-radius:8px;padding:6px;margin:4px 0;text-align:center;font-weight:bold;font-size:13px;color:#000000}
+.liveDot{display:inline-block;width:10px;height:10px;background:#1565C0;border-radius:50%;margin-right:4px;animation:blink 1s infinite}
 @keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
-.autoBox{background:#E8F5E9;border:2px solid #25D366;border-radius:10px;padding:10px;margin-top:8px}
-.guniaBox{background:#FFF3E0;border:2px solid #EF6C00;border-radius:8px;padding:8px;margin:4px 0}
-.mafutaBox3{background:#FFF3E0;border:3px solid #EF6C00;border-radius:10px;padding:10px;margin:6px 0}
-.guniaPreview{background:#1A7A3A;color:white;font-weight:bold;text-align:center;padding:8px;border-radius:8px;margin-top:6px;font-size:15px}
-.mafutaPreview{background:#EF6C00;color:white;font-weight:bold;text-align:center;padding:8px;border-radius:8px;margin-top:6px;font-size:15px}
-.stockLine{font-size:12px;color:#1565C0;font-weight:bold}
-.beiTag{background:#1A7A3A;color:white;padding:4px 8px;border-radius:12px;font-size:12px;display:inline-block;margin:2px}
-.faidaBox{text-align:center;font-weight:bold;font-size:17px;padding:10px;border-radius:8px;margin-top:6px;background:#E8F5E9;color:#1A7A3A;border:2px solid #1A7A3A}
+.autoBox{background:#FFFFFF;border:2px solid #1565C0;border-radius:10px;padding:10px;margin-top:8px;color:#000000}
+.guniaBox{background:#FFFFFF;border:2px solid #1565C0;border-radius:8px;padding:8px;margin:4px 0;color:#000000}
+.mafutaBox3{background:#FFFFFF;border:3px solid #1565C0;border-radius:10px;padding:10px;margin:6px 0;color:#000000}
+.guniaPreview{background:#1565C0;color:#FFFFFF;font-weight:bold;text-align:center;padding:8px;border-radius:8px;margin-top:6px;font-size:15px}
+.mafutaPreview{background:#1565C0;color:#FFFFFF;font-weight:bold;text-align:center;padding:8px;border-radius:8px;margin-top:6px;font-size:15px}
+.stockLine{font-size:12px;color:#000000;font-weight:bold}
+.beiTag{background:#1565C0;color:#FFFFFF;padding:4px 8px;border-radius:12px;font-size:12px;display:inline-block;margin:2px}
+.faidaBox{text-align:center;font-weight:bold;font-size:17px;padding:10px;border-radius:8px;margin-top:6px;background:#FFFFFF;color:#000000;border:2px solid #1565C0}
 #orodhaMuhimu{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:8px !important;overflow:visible !important;padding-bottom:0 !important}
 #orodhaMuhimu>div{min-width:0 !important;width:auto !important;flex:none !important;text-align:center;padding:8px 4px !important}
-/* ===== BUTTON ZA FUTA / BADILI KWENYE PENDING - NDOGO KULIA - MPYA ===== */
-.pendingRow{
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:6px !important;
-  flex-direction:row !important;
-  padding:6px 8px !important;
-  background:#FFF8E1 !important;
-  border-radius:8px !important;
-  margin:4px 0 !important;
-  border:1px solid #FFE0B2 !important;
+.pendingRow{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;flex-direction:row !important;padding:6px 8px !important;background:#FFFFFF !important;border-radius:8px !important;margin:4px 0 !important;border:1px solid #DDDDDD !important;color:#000000}
+.pendingRowInfo{flex:1;min-width:0;line-height:1.2}
+.pendingRowJina{font-weight:bold;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;color:#000000}
+.pendingRowIdadi{font-size:11px;color:#000000;display:block}
+.pendingRowJumla{font-weight:bold;font-size:13px;white-space:nowrap;margin-right:4px;color:#000000}
+.pendingBtnWrap{display:flex !important;gap:4px !important;flex-shrink:0 !important}
+.btnPendingMini{width:auto !important;padding:5px 8px !important;font-size:11px !important;border-radius:6px !important;margin:0 !important;line-height:1 !important;white-space:nowrap !important;background:#1565C0 !important;color:#FFFFFF !important}
+.btnPendingBadili{background:#1565C0 !important;color:#FFFFFF !important}
+.btnPendingFuta{background:#1565C0 !important;color:#FFFFFF !important}
+.kikapuMtejaBtns{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:4px !important;margin-top:4px !important}
+.btnKikapuMtejaMini{width:auto !important;padding:4px 8px !important;font-size:11px !important;border-radius:6px !important;margin:0 !important;line-height:1 !important;white-space:nowrap !important;min-width:80px !important;text-align:left !important;background:#1565C0 !important;color:#FFFFFF !important}
+.btnKikapuUzaMini{background:#1565C0 !important;color:#FFFFFF !important}
+.btnKikapuFutaMini{background:#1565C0 !important;color:#FFFFFF !important}
+.bidhaaGrid.muhimuGrid{grid-template-columns:repeat(4,1fr) !important;gap:5px !important;padding:0 !important}
+.categoryCardMuhimu{border:2px solid #1565C0 !important;border-radius:10px !important;padding:8px 2px 6px 2px !important;text-align:center !important;cursor:pointer !important;color:#000000 !important;font-weight:bold !important;background:#FFFFFF !important;box-shadow:0 2px 5px rgba(0,0,0,0.15) !important;min-height:58px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:2px !important}
+.categoryCardMuhimu:active{transform:scale(0.94) !important}
+.categoryCardMuhimu .catImg{width:28px !important;height:28px !important;object-fit:cover !important;border-radius:6px !important}
+.categoryCardMuhimu .catJina{font-size:15px !important;line-height:1.1 !important;letter-spacing:0.2px !important;color:#000000 !important;text-shadow:none !important}
+.cat-MAFUTA,.cat-NAFAKA,.cat-SABUNI,.cat-VINYWAJI,.cat-VIUNGO,.cat-MIFUKO,.cat-CHIPS,.cat-ZA100{background:#FFFFFF !important;color:#000000 !important}
+.btnRudiCategory{width:auto !important;padding:6px 12px !important;background:#1565C0 !important;color:#FFFFFF !important;font-size:13px !important;margin:0 0 6px 0 !important}
+/* ===== FOOTER - LINK YA HARAKA ===== */
+body{padding-bottom:70px !important}
+#footerBar{
+  position:fixed !important;
+  bottom:0 !important; left:0 !important; right:0 !important;
+  display:flex !important; gap:4px !important;
+  background:#FFFFFF !important;
+  border-top:2px solid #1565C0 !important;
+  padding:6px !important;
+  z-index:9998 !important;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.1) !important;
 }
-.pendingRowInfo{
-  flex:1;
-  min-width:0;
-  line-height:1.2;
+#footerBar button{
+  flex:1 !important; margin:0 !important; padding:8px 2px !important;
+  font-size:12px !important; background:#1565C0 !important; color:#FFFFFF !important;
+  border-radius:8px !important; line-height:1.2 !important;
 }
-.pendingRowJina{
-  font-weight:bold;
-  font-size:14px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  display:block;
-}
-.pendingRowIdadi{
-  font-size:11px;
-  color:#666;
-  display:block;
-}
-.pendingRowJumla{
-  font-weight:bold;
-  font-size:13px;
-  white-space:nowrap;
-  margin-right:4px;
-  color:#1A7A3A;
-}
-.pendingBtnWrap{
-  display:flex !important;
-  gap:4px !important;
-  flex-shrink:0 !important;
-}
-.btnPendingMini{
-  width:auto !important;
-  padding:5px 8px !important;
-  font-size:11px !important;
-  border-radius:6px !important;
-  margin:0 !important;
-  line-height:1 !important;
-  white-space:nowrap !important;
-}
-.btnPendingBadili{ background:#EF6C00 !important; color:white !important; }
-.btnPendingFuta{ background:#d32f2f !important; color:white !important; }
+#footerBar button.active{background:#000000 !important;color:#FFFFFF !important}
 
-/* ===== BUTTON ZA KIKAPU - UZA WA / FUTA WA - NDOGO VERTICAL KUSHOTO CHINI - MPYA ===== */
-
-.kikapuMtejaBtns{
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:4px !important;
-  margin-top:4px !important;
-}
-
-.btnKikapuMtejaMini{
-  width:auto !important;
-  padding:4px 8px !important;
-  font-size:11px !important;
-  border-radius:6px !important;
-  margin:0 !important;
-  line-height:1 !important;
-  white-space:nowrap !important;
-  min-width:80px !important;
-  text-align:left !important;
-}
-.btnKikapuUzaMini{ background:#1A7A3A !important; color:white !important; }
-.btnKikapuFutaMini{ background:#d32f2f !important; color:white !important; }
-
-/* ===== MUHIMU - CATEGORY TU MBELE - MPYA ===== */
-/* ===== MUHIMU - CATEGORY - NZURI, INAVUTIA - MPYA ===== */
-/* ===== MUHIMU - CATEGORY NDOGO - 4 KWA ROW - MPYA ===== */
-.bidhaaGrid.muhimuGrid{ grid-template-columns:repeat(4,1fr) !important; gap:5px !important; padding:0 !important; }
-.categoryCardMuhimu{
-  border:none !important; border-radius:10px !important;
-  padding:8px 2px 6px 2px !important; text-align:center !important; cursor:pointer !important;
-  color:white !important; font-weight:bold !important;
-  box-shadow:0 2px 5px rgba(0,0,0,0.15) !important;
-  min-height:58px !important; display:flex !important; flex-direction:column !important;
-  align-items:center !important; justify-content:center !important; gap:2px !important;
-}
-.categoryCardMuhimu:active{ transform:scale(0.94) !important; }
-.categoryCardMuhimu .catImg{ width:28px !important; height:28px !important; object-fit:cover !important; border-radius:6px !important; }
-.categoryCardMuhimu .catJina{ font-size:10px !important; line-height:1.1 !important; letter-spacing:0.2px !important; }
-/* Rangi - laini, zinavutia, sio kali sana */
-.cat-MAFUTA{ background:linear-gradient(135deg,#FFB74D,#F57C00) !important; }
-.cat-NAFAKA{ background:linear-gradient(135deg,#81C784,#2E7D32) !important; }
-.cat-SABUNI{ background:linear-gradient(135deg,#64B5F6,#1565C0) !important; }
-.cat-VINYWAJI{ background:linear-gradient(135deg,#F48FB1,#C2185B) !important; }
-.cat-VIUNGO{ background:linear-gradient(135deg,#BA68C8,#7B1FA2) !important; }
-.cat-MIFUKO{ background:linear-gradient(135deg,#4DB6AC,#00796B) !important; }
-.cat-CHIPS{ background:linear-gradient(135deg,#FFD54F,#FF8F00) !important; color:#3E2723 !important; }
-.cat-ZA100{ background:linear-gradient(135deg,#90A4AE,#455A64) !important; }
-.categoryCardMuhimu .catJina{ font-size:15px !important; text-shadow:0 1px 2px rgba(0,0,0,0.25) !important; }
-/* Rangi kila Category - unaweza kubadilisha */
-.cat-MAFUTA{ background:linear-gradient(135deg,#FF9800,#EF6C00) !important; }
-.cat-NAFAKA{ background:linear-gradient(135deg,#43A047,#1B5E20) !important; }
-.cat-SABUNI{ background:linear-gradient(135deg,#42A5F5,#1565C0) !important; }
-.cat-VINYWAJI{ background:linear-gradient(135deg,#EC407A,#AD1457) !important; }
-.cat-VIUNGO{ background:linear-gradient(135deg,#AB47BC,#6A1B9A) !important; }
-.cat-MIFUKO{ background:linear-gradient(135deg,#26A69A,#00695C) !important; }
-.cat-CHIPS{ background:linear-gradient(135deg,#FFCA28,#FF8F00) !important; color:#3E2723 !important; }
-.cat-ZA100{ background:linear-gradient(135deg,#78909C,#37474F) !important; }
-.btnRudiCategory{ width:auto !important; padding:6px 12px !important; background:#222 !important; font-size:13px !important; margin:0 0 6px 0 !important; }
-
-/* ===== DUKANI STYLE - RANGI + BUTTON + ICON TU - HAKUNA KUHAMISHA ===== */
-body{ background:#F8FAFC !important; }
-.header{ background:#2563EB !important; color:white !important; border-radius:12px !important; padding:14px 10px !important; font-size:15px !important; letter-spacing:0.3px; box-shadow:0 2px 10px rgba(37,99,235,0.25); }
-.card{ border-radius:16px !important; border:1px solid #E5E7EB !important; box-shadow:0 1px 6px rgba(0,0,0,0.04) !important; padding:10px !important; }
-.card h3{ color:#2563EB !important; font-size:14px !important; }
-
-/* BUTTON ZOTE - DUKANI */
-button{ background:#2563EB !important; border-radius:12px !important; padding:11px 10px !important; font-size:13px !important; font-weight:600 !important; box-shadow:0 2px 6px rgba(37,99,235,0.2); display:flex; align-items:center; justify-content:center; gap:6px; }
-button:active{ transform:scale(0.98); }
-.btn2, .btnBlue{ background:#1D4ED8 !important; }
-.btnRed{ background:#EF4444 !important; box-shadow:0 2px 6px rgba(239,68,68,0.2); }
-.btnOrange{ background:#F59E0B !important; box-shadow:0 2px 6px rgba(245,158,11,0.2); }
-
-/* INPUT - DUKANI */
-input,select{ border:1.5px solid #E5E7EB !important; border-radius:12px !important; padding:10px !important; font-size:13px !important; background:white !important; }
-input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
-
-/* TABS JUU - DUKANI */
-.tabs button{ background:#EFF6FF !important; color:#2563EB !important; border-radius:10px !important; padding:8px 10px !important; font-size:12px !important; box-shadow:none !important; border:1px solid #DBEAFE !important; }
-.tabs button.active{ background:#2563EB !important; color:white !important; border-color:#2563EB !important; }
-
-/* MAFUTA / ROBO / CHENJI - RANGI TU */
-.mafutaGrid button{ background:#F59E0B !important; border-radius:10px !important; }
-.mafutaGrid button.active{ background:#2563EB !important; }
-.helaGrid button{ background:#EFF6FF !important; color:#2563EB !important; border:1px solid #DBEAFE !important; }
-.helaGrid button.active{ background:#2563EB !important; color:white !important; }
-.roboInput{ border-color:#2563EB !important; background:#EFF6FF !important; }
-.jumlaHaraka{ background:#2563EB !important; border-radius:10px !important; }
-.bidhaaBtn{ border-radius:12px !important; border-color:#E5E7EB !important; background:white !important; }
-.bidhaaBtn b{ color:#111 !important; }
-.bidhaaBtn.active{ background:#2563EB !important; border-color:#2563EB !important; }
-.bidhaaBtn.active b{ color:white !important; }
-.catBar button{ border-radius:10px !important; background:#EFF6FF !important; color:#2563EB !important; border:1px solid #DBEAFE !important; }
-.catBar button.active-cat{ background:#2563EB !important; color:white !important; }
-.liveBox{ background:#EFF6FF !important; border-color:#BFDBFE !important; border-radius:12px !important; }
-.deniBox{ background:#FFFBEB !important; border-radius:12px !important; }
-.ripotiBox{ background:#EFF6FF !important; border-radius:12px !important; }
-.faidaBox{ background:#ECFDF5 !important; color:#059669 !important; border-color:#A7F3D0 !important; border-radius:12px !important; }
-.chenchiBox{ background:#EFF6FF !important; border-color:#BFDBFE !important; border-radius:12px !important; }
-.kikapuBox{ background:#EFF6FF !important; border-color:#BFDBFE !important; border-radius:12px !important; }
-.beiTag{ background:#2563EB !important; border-radius:20px !important; }
-.guniaPreview, .mafutaPreview{ background:#2563EB !important; border-radius:10px !important; }
-
-/* CATEGORY CARDS - DUKANI: Bluu nyepesi, sio gradient kali */
-.categoryCardMuhimu{ border-radius:12px !important; box-shadow:0 1px 4px rgba(0,0,0,0.06) !important; }
-.cat-MAFUTA{ background:#FEF3C7 !important; color:#92400E !important; }
-.cat-NAFAKA{ background:#DCFCE7 !important; color:#166534 !important; }
-.cat-SABUNI{ background:#DBEAFE !important; color:#1E40AF !important; }
-.cat-VINYWAJI{ background:#FCE7F3 !important; color:#9D174D !important; }
-.cat-VIUNGO{ background:#EDE9FE !important; color:#5B21B6 !important; }
-.cat-MIFUKO{ background:#CCFBF1 !important; color:#0F766E !important; }
-.cat-CHIPS{ background:#FEF9C3 !important; color:#854D0E !important; }
-.cat-ZA100{ background:#F1F5F9 !important; color:#334155 !important; }
-.categoryCardMuhimu .catJina{ text-shadow:none !important; font-size:12px !important; }
-
-/* ICON - NDOGO */
-.material-icons-outlined{ font-size:18px !important; vertical-align:middle; }
-
-/* ===== MUHIMU - CATEGORY: MAANDISHI TU, NYEUPE, BLACK, THIN BORDER ===== */
-
-.categoryCardMuhimu{
-  background:white !important;
-  background-image:none !important;
-  color:#000 !important;
-  border:1px solid #E5E7EB !important; /* thin border */
-  box-shadow:none !important;
-  border-radius:10px !important;
-  padding:10px 2px !important;
-  min-height:44px !important;
-}
-
-/* TOA PICHA KABISA */
-.categoryCardMuhimu .catImg,
-.categoryCardMuhimu img,
-.categoryCardMuhimu .catIcon{
-  display:none !important;
-}
-
-/* MAANDISHI - BLACK TU */
-.categoryCardMuhimu .catJina{
-  color:#000 !important;
-  font-size:12px !important;
-  font-weight:700 !important;
-  text-transform:uppercase !important;
-}
-
-/* TOA RANGI ZOTE ZA ZAMANI - MAFUTA, NAFAKA, SABUNI... ZOTE ZIWE NYEUPE */
-.cat-MAFUTA, .cat-NAFAKA, .cat-SABUNI, .cat-VINYWAJI,
-.cat-VIUNGO, .cat-MIFUKO, .cat-CHIPS, .cat-ZA100{
-  background:white !important;
-  background-image:none !important;
-  color:#000 !important;
-  border:1px solid #E5E7EB !important;
-}
-
-/* UKIBONYEZA - IWE BLUU NYEPESI TU, SIO KUBADILIKA RANGI KABISA */
-.categoryCardMuhimu:active{
-  background:#EFF6FF !important;
-  border-color:#2563EB !important;
-  transform:scale(0.97) !important;
-}
-
-/* MUHIMU - BOLD KABISA */
-.categoryCardMuhimu .catJina{
-  font-weight:900 !important;
-  font-size:13px !important;
-  color:#000 !important;
-  text-transform:uppercase !important;
-}
-/* MUHIMU - RANGI FAINT KIDOGO, SIO NYEUSI KALI */
-.categoryCardMuhimu .catJina{
-  color:#4B5563 !important;
-  font-weight:700 !important;
-  font-size:12px !important;
-  text-transform:uppercase !important;
-}
-/* ===== UZA - VIPIMO: WHITE TU, BLACK TU, NO RANGI ===== */
-
-/* Box zote za vipimo - NYEUPE */
-.idadiJuu, .mafutaJuu, .mafutaBox3, .guniaBox,
-#beiInfo, #roboDisplayJuu, #roboDisplay,
-#beiInfoJuu, #bakiBaadaYaKuuzaJuu, #stockInfoJuu,
-#bakiMafutaJuu, #stockMafutaJuu, #chaguoMafuta,
-#maelezoMafuta, #faidaDisplayJuu, #faidaMafutaDisplay{
-  background:white !important;
-  border:1px solid #E5E7EB !important;
-  color:#000 !important;
-  box-shadow:none !important;
-}
-
-/* Maandishi yote - BLACK */
-.idadiJuu b, .mafutaJuu b,
-.idadiJuu div, .mafutaJuu div,
-#roboDisplayJuu, #roboDisplay, #maelezoMafuta{
-  color:#000 !important;
-}
-
-/* Input ya idadi - NYEUPE, BLACK */
-.roboInput, .mafutaIdadiInput{
-  background:white !important;
-  border:1px solid #E5E7EB !important;
-  color:#000 !important;
-}
-
-/* Button + / - - NYEUPE, BLACK, THIN BORDER */
-.roboBox button, .mafutaIdadiBox button{
-  background:white !important;
-  color:#000 !important;
-  border:1px solid #E5E7EB !important;
-  box-shadow:none !important;
-}
-.roboBox button.minus, .mafutaIdadiBox button.minus{
-  background:white !important;
-  color:#000 !important;
-}
-
-/* Jumla - NYEUPE, BLACK */
-.jumlaHaraka, #jumlaHarakaJuu, #jumlaMafutaHaraka{
-  background:white !important;
-  color:#000 !important;
-  border:1px solid #E5E7EB !important;
-  box-shadow:none !important;
-}
-
-/* Grid ya BEI za MAFUTA - NYEUPE, BLACK */
-.mafutaGrid button{
-  background:white !important;
-  color:#000 !important;
-  border:1px solid #E5E7EB !important;
-  box-shadow:none !important;
-}
-.mafutaGrid button.active{
-  background:#F3F4F6 !important;
-  color:#000 !important;
-  border:1px solid #111 !important;
-}
-
-/* Faida box - NYEUPE, BLACK */
-.faidaBox{
-  background:white !important;
-  color:#000 !important;
-  border:1px solid #E5E7EB !important;
-}
-/* ===== VIPIMO - FIFICHA STOCK NA MAMBO MENGI ===== */
-#stockInfoJuu, #stockMafutaJuu,
-#bakiBaadaYaKuuzaJuu, #bakiMafutaJuu,
-#maelezoMafuta, #mafutaHakunaBei,
-#beiInfo, #sehemuRobo{
-  display:none !important;
-}
-
-
-/* FIX YA MWISHO - VITENDO BAR */
-#vitendoBarJuu{
-  display:flex !important;
-  flex-wrap:nowrap !important;
-  gap:3px !important;
-  width:100% !important;
-  box-sizing:border-box !important;
-}
-#vitendoBarJuu button{
-  flex:1 1 0 !important;
-  width:0 !important;
-  min-width:0 !important;
-  margin:0 !important;
-  padding:8px 0 !important;
-  font-size:10px !important;
-  font-weight:800 !important;
-  height:34px !important;
-  line-height:1 !important;
-  border-radius:7px !important;
-  white-space:nowrap !important;
-  box-sizing:border-box !important;
-}
-#vitendoBarJuu .material-icons-outlined{
-  display:none !important;
-}
-.material-icons-outlined{ display:none !important; }
-#vitendoBarJuu{ display:flex !important; flex-wrap:nowrap !important; gap:2px !important; width:100% !important; }
-#vitendoBarJuu button{ flex:1 1 0 !important; width:0 !important; min-width:0 !important; padding:7px 0 !important; font-size:9px !important; height:32px !important; white-space:nowrap !important; }
-/* ===== FIX BUTTON 5 - NDOGO, ZOTE ZIONEKANE - MWISHO ===== */
-#vitendoBarJuu{
-  display:flex !important;
-  flex-wrap:nowrap !important;
-  gap:3px !important;
-  width:100% !important;
-  margin-top:6px !important;
-  box-sizing:border-box !important;
-}
-#vitendoBarJuu button{
-  flex:1 1 0 !important;
-  width:0 !important;
-  min-width:0 !important;
-  max-width:none !important;
-  margin:0 !important;
-  padding:2px 1px !important;
-  font-size:8px !important;
-  font-weight:100 !important;
-  height:30px !important;
-  line-height:1 !important;
-  border-radius:2px !important;
-  border-width:1px !important;
-  white-space:nowrap !important;
-  overflow:hidden !important;
-  box-sizing:border-box !important;
-}
-/* Ficha icon ili button isipate kubwa - icon ndio ilikuwa inazifanya kubwa */
-#vitendoBarJuu .material-icons-outlined{
-  display:none !important;
-}
-/* Na hizi za ndani pia - PUNGUZA / CHENJI / UZA SASA wa KIKAPU na PENDING */
-.kikapuMiniBar{
-  display:flex !important;
-  flex-wrap:nowrap !important;
-  gap:3px !important;
-  width:100% !important;
-}
-.kikapuMiniBar button{
-  flex:1 1 0 !important;
-  width:0 !important;
-  min-width:0 !important;
-  margin:0 !important;
-  padding:6px 1px !important;
-  font-size:9px !important;
-  font-weight:800 !important;
-  height:32px !important;
-  line-height:1.1 !important;
-  white-space:nowrap !important;
-  box-sizing:border-box !important;
-}
-/* ===== VITENDO BAR - JUU, MSTARI MMOJA, KAMA PICHA ===== */
-#vitendoBarJuu{
-  display:flex;
-  flex-wrap:nowrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:2px;
-  width:100%;
-  background:white;
-  border:1px solid #E5E7EB;
-  border-radius:10px;
-  padding:6px 3px;
-  margin:6px 0 0 0;
-  box-sizing:border-box;
-}
-#vitendoBarJuu button{
-  flex:1 1 0;
-  width:0;
-  min-width:0;
-  margin:0;
-  padding:4px 0;
-  background:none !important;
-  border:none !important;
-  box-shadow:none !important;
-  color:#666 !important;
-  font-size:9px !important;
-  font-weight:700 !important;
-  height:38px !important;
-  line-height:1 !important;
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:1px !important;
-  white-space:nowrap !important;
-  overflow:hidden !important;
-  box-sizing:border-box !important;
-}
-#vitendoBarJuu .navIcon{ font-size:16px !important; line-height:1 !important; display:block !important; }
-#vitendoBarJuu .navLabel{ font-size:9px !important; line-height:1 !important; display:block !important; }
-/* UZA - katikati, bluu, lakini bado juu, kwenye mstari huo huo */
-#vitendoBarJuu #btnUza{
-  background:#2563EB !important;
-  color:white !important;
-  border-radius:8px !important;
-  height:38px !important;
-}
-#vitendoBarJuu #btnUza .navLabel{ color:white !important; }
-
-/* ===== BIDHAA NDANI YA CATEGORY - 4 KWA MSTARI, NDOGO, ZOTE ZIONEKANE ===== */
-#bidhaaGridUza{
-  display:grid !important;
-  grid-template-columns:repeat(4, minmax(0,1fr)) !important;
-  gap:3px !important;
-  margin:4px 0 !important;
-  width:100% !important;
-  box-sizing:border-box !important;
-}
-#bidhaaGridUza .bidhaaBtn{
-  min-width:0 !important;
-  width:100% !important;
-  min-height:32px !important;
-  height:32px !important;
-  padding:4px 2px !important;
-  font-size:10px !important;
-  line-height:1 !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  text-align:center !important;
-  word-break:break-word !important;
-  overflow:hidden !important;
-  box-sizing:border-box !important;
-}
-#bidhaaGridUza .bidhaaBtn b{
-  font-size:10px !important;
-  line-height:1 !important;
-  font-weight:700 !important;
-  word-break:break-word !important;
-  white-space:normal !important;
-  display:block !important;
-}
-
-/* ===== UZA - KAMA KWENYE PICHA - POPPINS BOLD ===== */
-#btnUza, #vitendoBarJuu button:nth-child(3),
-#btnUza *, #vitendoBarJuu button:nth-child(3) *{
-  font-family:'Poppins', sans-serif !important;
-  font-weight:700 !important;
-  letter-spacing:1px !important;
-  font-size:13px !important;
-  line-height:1 !important;
-  transform:none !important;
-  text-transform:uppercase !important;
-}
 </style>
+
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff4081">
+<meta name="theme-color" content="#ff4081"> 
+<meta name="theme-color" content="#1565C0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ANGEL SHOP">
@@ -597,8 +156,6 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
 <button onclick="show('uza')" class="active" id="t-uza">UZA</button>
 <button onclick="show('bidhaa')" id="t-bidhaa">BIDHAA</button>
 <button onclick="show('mauzoList')" id="t-mauzoList">MAUZO</button>
-<button onclick="show('matumizi')" id="t-matumizi">MATUMIZI</button>
-<button onclick="show('madeni')" id="t-madeni">MADENI</button>
 <button onclick="show('ripoti')" id="t-ripoti">RIPOTI</button>
 </div>
 
@@ -609,14 +166,15 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
 <div id="catBarUza" class="catBar"></div>
 <div id="bidhaaGridUza" class="bidhaaGrid"></div>
 
-<div id="vitendoBarJuu" style="display:none;">
-<button id="btnHela" onclick="funguaPanel('hela')"><span class="navIcon">💵</span><span class="navLabel">CHENJI</span></button>
-<button id="btnPunguza" onclick="funguaPanel('punguza')"><span class="navIcon">🔥</span><span class="navLabel">PUNGUZA</span></button>
-<button id="btnUza" class="btnUzaMoja" onclick="uzaNjePekee()"><span class="navIcon">+</span><span class="navLabel">UZA</span></button>
-<button id="btnKikapu" onclick="bonyezaKikapu()"><span class="navIcon">🧺</span><span class="navLabel">KIKAPU</span></button>
-<button onclick="funguaFungaPending()"><span class="navIcon">⏳</span><span class="navLabel">PENDING</span></button>
+<div id="vitendoBarJuu" class="vitendoBar" style="display:none;">
+<button id="btnHela" onclick="funguaPanel('hela')">💵<br>CHENJI</button>
+<button id="btnPunguza" onclick="funguaPanel('punguza')">🔥<br>PUNGUZA</button>
+<!-- MPYA -->
+<button id="btnKikapu" onclick="funguaKikapuTu()">🧺<br>KIKAPU (<span id="idadiKikapuBar">0</span>)</button>
+<!-- MPYA - TOGGLE KAMA KIKAPU -->
+<button id="btnPending" onclick="funguaFungaPending()">⏳<br>PENDING</button>
+<button id="btnUza" class="btnUzaMoja" onclick="uzaNjePekee()">🛒<br>UZA</button>
 </div>
-
 
 <!-- ===== PENDING - OPEN - ADD BIDHAA NYINGI KABLA YA WEKA PENDING ===== -->
 <!-- ===== PENDING - MFUPI - WEKA PENDING MOJA KWA MOJA ===== -->
@@ -629,7 +187,7 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
   </div>
   <div style="display:flex;gap:4px;margin-top:6px">
     <button onclick="wekaPendingMojaKwaMoja()" style="background:#EF6C00;flex:1">⏳ WEKA PENDING</button>
-    <button onclick="document.getElementById('pendingJinaBox').style.display='none'" style="background:#d32f2f;flex:1">❌ GHAIRI</button>
+<button onclick="funguaFungaPending()" style="background:#d32f2f;flex:1">❌ GHAIRI</button>
   </div>
   <button onclick="funguaPending()" style="background:#222;margin-top:4px">👁️ ONA WATEJA WA PENDING</button>
 </div>
@@ -695,7 +253,6 @@ input:focus,select:focus{ border-color:#2563EB !important; outline:none; }
     </div>
     <div id="mtejaWaKikapuSasa" style="text-align:center;font-weight:bold;background:white;padding:4px;border-radius:6px;margin-top:4px">Mteja wa sasa: - (Hakuna jina)</div>
   </div>
-
 
 <div class="kikapuBox">
 <div id="orodhaKikapu"><small>Kikapu kiko wazi</small></div>
@@ -1053,20 +610,7 @@ let categoryKutokaMuhimu=""; // MPYA - Category uliyofungua kutoka MUHIMU
  let categoryInayoView=""; let bidhaaInayoEdit=-1; let nenoLaSearch=""; let ripotiMauzoSasa=[]; let ripotiLabelSasa="LEO"; let ripotiCatInayoView=""; let njiaYaMafuta="HELA"; let beiMafutaIliyochaguliwa=0; let miniKikapuIliyofunguka="";
 // ===== FIX: PUNGUZA INARUDI 0 UKIBADILI BEI / IDADI / BIDHAA =====
 function safishaPunguzo(){ try{ document.getElementById('punguzo').value=0; var mp=document.getElementById('matokeoPunguzo'); if(mp) mp.innerHTML=""; }catch(e){} }
-function onyeshaFaida(faida, jumla, beiNunuaJumla, idadiText){ var divKawaida=document.getElementById('faidaDisplayJuu'); var divMafuta=document.getElementById('faidaMafutaDisplay'); var txt="", bg="", col="", border=""; if(faida>0){
-
-function onyeshaFaida(faida, jumla, beiNunuaJumla, idadiText){
-  var divKawaida=document.getElementById('faidaDisplayJuu');
-  var divMafuta=document.getElementById('faidaMafutaDisplay');
-  var txt="";
-  if(faida>0){ txt="FAIDA: "+faida.toLocaleString()+"/="; }
-  else if(faida<0){ txt="HASARA: "+faida.toLocaleString()+"/="; }
-  else { txt="FAIDA: 0/="; }
-  if(divKawaida) divKawaida.innerHTML=txt;
-  if(divMafuta) divMafuta.innerHTML=txt;
-}
-
-  bg="#E8F5E9"; col="#1A7A3A"; border="#1A7A3A"; } else if(faida<0){ txt="❌ UTAPATA HASARA: "+faida.toLocaleString()+"/= - USIUZE! <br><small>Utauza "+jumla.toLocaleString()+"/= | Ulinunua "+beiNunuaJumla.toLocaleString()+"/= | "+idadiText+"</small>"; bg="#FFEBEE"; col="#d32f2f"; border="#d32f2f"; } else { txt="➖ HAKUNA FAIDA - HAKUNA HASARA <br><small>Utauza "+jumla.toLocaleString()+"/= | "+idadiText+"</small>"; bg="#FFF3E0"; col="#EF6C00"; border="#EF6C00"; } if(divKawaida && document.getElementById('idadiJuu').style.display=="block"){ divKawaida.innerHTML=txt; divKawaida.style.background=bg; divKawaida.style.color=col; divKawaida.style.borderColor=border; } if(divMafuta && document.getElementById('mafutaJuu').style.display=="block"){ divMafuta.innerHTML=txt; divMafuta.style.background=bg; divMafuta.style.color=col; divMafuta.style.borderColor=border; } }
+function onyeshaFaida(faida, jumla, beiNunuaJumla, idadiText){ var divKawaida=document.getElementById('faidaDisplayJuu'); var divMafuta=document.getElementById('faidaMafutaDisplay'); var txt="", bg="", col="", border=""; if(faida>0){ txt="✅ UTAPATA FAIDA: "+faida.toLocaleString()+"/= <br><small>Utauza "+jumla.toLocaleString()+"/= | Ulinunua "+beiNunuaJumla.toLocaleString()+"/= | "+idadiText+"</small>"; bg="#E8F5E9"; col="#1A7A3A"; border="#1A7A3A"; } else if(faida<0){ txt="❌ UTAPATA HASARA: "+faida.toLocaleString()+"/= - USIUZE! <br><small>Utauza "+jumla.toLocaleString()+"/= | Ulinunua "+beiNunuaJumla.toLocaleString()+"/= | "+idadiText+"</small>"; bg="#FFEBEE"; col="#d32f2f"; border="#d32f2f"; } else { txt="➖ HAKUNA FAIDA - HAKUNA HASARA <br><small>Utauza "+jumla.toLocaleString()+"/= | "+idadiText+"</small>"; bg="#FFF3E0"; col="#EF6C00"; border="#EF6C00"; } if(divKawaida && document.getElementById('idadiJuu').style.display=="block"){ divKawaida.innerHTML=txt; divKawaida.style.background=bg; divKawaida.style.color=col; divKawaida.style.borderColor=border; } if(divMafuta && document.getElementById('mafutaJuu').style.display=="block"){ divMafuta.innerHTML=txt; divMafuta.style.background=bg; divMafuta.style.color=col; divMafuta.style.borderColor=border; } }
 function rudishaFaidaDefault(){ var d1=document.getElementById('faidaDisplayJuu'); if(d1){ d1.innerHTML="Chagua idadi ili uone faida"; d1.style.background="#E8F5E9"; d1.style.color="#1A7A3A"; d1.style.borderColor="#1A7A3A"; } var d2=document.getElementById('faidaMafutaDisplay'); if(d2){ d2.innerHTML="Bonyeza BEI ili uone faida"; d2.style.background="#E8F5E9"; d2.style.color="#1A7A3A"; d2.style.borderColor="#1A7A3A"; } }
 function onyeshaVitendoJuu(){ var v=document.getElementById('vitendoBarJuu'); if(v) v.style.display="flex"; var rp=document.getElementById('rudiPendingJuu'); if(rp) rp.style.display="flex"; }
 
@@ -1104,21 +648,43 @@ function renderCategorySelect(){ var sel=document.getElementById('categoryBidhaa
 function renderCategoryList(){ var div=document.getElementById('orodhaCategory'); if(!div) return; div.innerHTML=""; categories.forEach(function(cat,i){ var row=document.createElement('div'); row.className='catItem'; row.innerHTML="<span><b>"+cat+"</b></span>"; var btns=document.createElement('span'); var bv=document.createElement('button'); bv.innerText='VIEW'; bv.style.cssText='width:auto;padding:5px;background:#1565C0;margin:0'; bv.onclick=function(){ viewCategory(cat); }; var bd=document.createElement('button'); bd.innerText='DELETE'; bd.style.cssText='width:auto;padding:5px;background:red;margin:0'; bd.onclick=function(){ futaCategory(i); }; btns.appendChild(bv); btns.appendChild(bd); row.appendChild(btns); div.appendChild(row); }); }
 function ongezaCategory(){ var jina=document.getElementById('jinaCategoryMpya').value.trim().toUpperCase(); if(!jina) return; categories.push(jina); save(); }
 function futaCategory(i){ if(!confirm('Ufute?')) return; categories.splice(i,1); save(); }
-function funguaPanel(jina){ var panels={'hela':'panelHela','punguza':'panelPunguza','kikapu':'panelKikapu'}; if(panelIliyofunguka==jina){ document.getElementById(panels[jina]).classList.remove('show'); panelIliyofunguka=""; return; } for(var k in panels) document.getElementById(panels[k]).classList.remove('show'); document.getElementById(panels[jina]).classList.add('show'); panelIliyofunguka=jina; hesabuChenchi(); }
+function funguaPanel(jina){ 
 
-// ===== MPYA - KIKAPU NDIO SASA KINAWEKA BIDHAA =====
-// Kama umechagua bidhaa, KIKAPU kitaipokea. Kama huchagua chochote, KIKAPU kinafunguka tu kama kawaida.
-// ===== KIKAPU - UKIBONYEZA, BIDHAA INAINGIA KIMYA, KIKAPU KINABAKI KIMEFUNGA =====
-function bonyezaKikapu(){
-  // 1. Kama UMECHAGUA bidhaa - Iingize KIMYA, USIFUNGUE KIKAPU
-  if(!hakunaBidhaa()){
-    wekaKikapu(); // Inaweka kimya, haifungui, haina alert
-    return; // Tunamaliza hapa - KIKAPU kinabaki kimefunga
-  }
-  // 2. Kama HUJACHAGUA bidhaa - Ndipo unafungua KIKAPU kuona zilizomo
-  // Kwa sababu hakuna bidhaa ya kuingiza, sasa tunafungua ili uone
-  funguaPanel('kikapu');
+  var panels={'hela':'panelHela','punguza':'panelPunguza','kikapu':'panelKikapu'}; if(panelIliyofunguka==jina){ document.getElementById(panels[jina]).classList.remove('show'); panelIliyofunguka=""; return; } for(var k in panels) document.getElementById(panels[k]).classList.remove('show'); document.getElementById(panels[jina]).classList.add('show'); panelIliyofunguka=jina; hesabuChenchi(); 
 }
+
+// ===== PENDING - CLICK 1 FUNGUA, CLICK 2 FUNGA - KAMA KIKAPU =====
+function funguaFungaPending(){
+  var box = document.getElementById('pendingJinaBox');
+  var imefunguka = (box.style.display === 'block');
+
+  // Funga panel nyingine zote kwanza - kama KIKAPU inavyofanya
+  var panelZote = document.querySelectorAll('.panelVitendo');
+  for(var i=0;i<panelZote.length;i++){ panelZote[i].classList.remove('show'); }
+
+  // Funga pia na Orodha ya PENDING na Mteja wa PENDING kama ziko wazi
+  var pb = document.getElementById('pendingBox');
+  if(pb) pb.style.display = 'none';
+  var pm = document.getElementById('pendingMtejaBox');
+  if(pm) pm.style.display = 'none';
+
+  // Sasa TOGGLE - kama ilikuwa imefunguka, ifunge. Kama ilikuwa imefungwa, ifungue
+  if(imefunguka){
+    box.style.display = 'none';
+    document.getElementById('btnPending').classList.remove('active');
+  } else {
+    box.style.display = 'block';
+    document.getElementById('btnPending').classList.add('active');
+  }
+}
+
+// Kama KIKAPU ikifunguliwa, PENDING pia ifungwe - ili zisigongane
+// Weka hizi mistari 2 ndani ya funguaPanel yako ya zamani, mwanzoni kabisa:
+function funguaPanelJipya_kwanza(){ 
+  // hii ni mfano tu - usi-copy hii
+}
+
+
 function fungaPanelZote(){ ['panelHela','panelPunguza','panelKikapu'].forEach(function(id){ document.getElementById(id).classList.remove('show'); }); panelIliyofunguka=""; }
 // ===== MPYA - UZA WA NJE HAUUGUSI KIKAPU =====
 // Hii ni ya button ya NJE tu - inauza bidhaa uliyochagua sasa TU, hata kama KIKAPU kina bidhaa 10
@@ -1609,7 +1175,36 @@ function sasishaJumlaMadeniChagua(){
   var e2=document.getElementById('jumlaMadeniWatejaChagua'); if(e2) e2.innerText=w.toLocaleString()+"/=";
 }
 
-function show(id){ var pages=['uza','bidhaa','mauzoList','matumizi','madeni','ripoti']; for(var i=0;i<pages.length;i++){ var el=document.getElementById(pages[i]); if(el) el.style.display=(pages[i]==id?'block':'none'); var tab=document.getElementById('t-'+pages[i]); if(tab){ if(pages[i]==id) tab.classList.add('active'); else tab.classList.remove('active'); } } if(id=='bidhaa'){ onyeshaOrodhaBidhaa(); } if(id=='madeni'){ onyeshaMadeni(); } if(id=='ripoti'){ ripotiLeo(); sasishaStatusAuto(); } }
+// WEKA - TOGGLE YA FOOTER - MADENI NA MATUMIZI
+function funguaFungaFooter(sehemu){
+  var card = document.getElementById(sehemu);
+  if(!card) return;
+
+  var imefunguka = (card.style.display === 'block');
+
+  // ROUND 2: Kama ilikuwa imefunguka - IFUNGE, rudi UZA
+  if(imefunguka){
+    card.style.display = 'none';
+    // Rudi UZA
+    var uza = document.getElementById('uza');
+    if(uza) uza.style.display = 'block';
+    // Toa active kwenye footer
+    var btn = document.getElementById(sehemu === 'madeni' ? 't-madeniF' : 't-matumiziF');
+    if(btn) btn.classList.remove('active');
+    // Weka active kwenye UZA juu
+    var tuza = document.getElementById('t-uza');
+    if(tuza) tuza.classList.add('active');
+    return;
+  }
+
+  // ROUND 1: Kama ilikuwa imefungwa - IFUNGUE kama kawaida
+  show(sehemu);
+}
+
+function show(id){
+
+ var pages=['uza','bidhaa','mauzoList','matumizi','madeni','ripoti']; for(var i=0;i<pages.length;i++){ var el=document.getElementById(pages[i]); if(el) el.style.display=(pages[i]==id?'block':'none'); var tab=document.getElementById('t-'+pages[i]); if(tab){ if(pages[i]==id) tab.classList.add('active'); else tab.classList.remove('active'); } } if(id=='bidhaa'){ onyeshaOrodhaBidhaa(); } if(id=='madeni'){ onyeshaMadeni(); } if(id=='ripoti'){ ripotiLeo(); sasishaStatusAuto(); } 
+}
 
 function toISO(d){return new Date(d).toISOString().slice(0,10);}
 function niMafuta(b){ return niMafutaBidhaa(b); }
@@ -1632,7 +1227,7 @@ function onyeshaMafutaJuu(){ var b=bidhaaIliyochaguliwa(); document.getElementBy
 document.getElementById('jinaMafutaJuu').innerText=b?b.jina.toUpperCase():"MAFUTA";
 
  var kidogo=pataKipimoKidogo(b)||"MILLS"; var kubwa=pataKipimoKikubwa(b)||"NDOO";
-var st=document.getElementById('stockMafutaJuu'); if(st&&b){ if(niDagaaBidhaa(b)) st.innerText=""+elezaGramu(b.idadi)+" | Bei "+kidogo+" 1: "+b.kuza+"/= | "+kubwa+" 1: "+(b.kuza*1000).toLocaleString()+"/="; else st.innerText=""+formatStock(b)+" | Bei "+kidogo+" 1: "+b.kuza+"/= (Nunua "+b.nunua+"/=)"; }
+var st=document.getElementById('stockMafutaJuu'); if(st&&b){ if(niDagaaBidhaa(b)) st.innerText="STOCK: "+elezaGramu(b.idadi)+" | Bei "+kidogo+" 1: "+b.kuza+"/= | "+kubwa+" 1: "+(b.kuza*1000).toLocaleString()+"/="; else st.innerText="STOCK: "+formatStock(b)+" | Bei "+kidogo+" 1: "+b.kuza+"/= (Nunua "+b.nunua+"/=)"; }
 
 var lab1=document.getElementById('labelMafutaIdadi'); if(lab1) lab1.innerText="Idadi kwa "+kidogo;
 var lab2=document.getElementById('labelMafutaHela'); if(lab2) lab2.innerText="Hela - "+kidogo+" ngapi?";
@@ -1640,20 +1235,13 @@ var lab2=document.getElementById('labelMafutaHela'); if(lab2) lab2.innerText="He
 
   rudishaBeiMafutaDefault(); tengenezaBeiZaMafutaGrid(b); njiaYaMafuta="HELA"; onyeshaVitendoJuu(); rudishaFaidaDefault();
   }
-function onyeshaIdadiJuu(){ 
-
-  var b=bidhaaIliyochaguliwa(); document.getElementById('bidhaaGridUza').style.display="none"; document.getElementById('mafutaJuu').style.display="none"; document.getElementById('idadiJuu').style.display="block"; document.getElementById('jinaBidhaaJuu').innerText=b?b.jina.toUpperCase():"BIDHAA"; document.getElementById('kipimoLabelJuu').innerText=pataKipimoKidogo(b); 
-
-if(b) document.getElementById('beiInfoJuu').innerText="Bei: "+b.kuza.toLocaleString()+"/= kwa "+pataKipimoKidogo(b)+" 1 "
-
- if(st&&b) st.innerText="STOCK: "+formatStock(b); onyeshaVitendoJuu(); rudishaFaidaDefault();
- }
+function onyeshaIdadiJuu(){ var b=bidhaaIliyochaguliwa(); document.getElementById('bidhaaGridUza').style.display="none"; document.getElementById('mafutaJuu').style.display="none"; document.getElementById('idadiJuu').style.display="block"; document.getElementById('jinaBidhaaJuu').innerText=b?b.jina.toUpperCase():"BIDHAA"; document.getElementById('kipimoLabelJuu').innerText=pataKipimoKidogo(b); if(b) document.getElementById('beiInfoJuu').innerText="Bei: "+b.kuza.toLocaleString()+"/= kwa "+pataKipimoKidogo(b)+" 1 | Baki: "+formatStock(b); var st=document.getElementById('stockInfoJuu'); if(st&&b) st.innerText="STOCK: "+formatStock(b); onyeshaVitendoJuu(); rudishaFaidaDefault(); }
 function rudiKwenyeBidhaa(){ bidhaaIliyochaguliwaIdx=-1; onyeshaBidhaaGrid(); fungaPanelZote(); fichaVitendoJuu(); safishaPunguzo(); render(); }
 
-// ===== FIX - IDADI BY DEFAULT INAHESABU JUMLA MARA MOJA =====
-// ===== FIX YA UHAKIKA - MCHELE 2000 ROBO = 500 MARA MOJA =====
+function chaguaBidhaa(idx){
 
-function chaguaBidhaa(idx){ if(!bidhaa[idx]) return; if(bidhaa[idx].idadi<=0){ alert('IMEISHA!'); return; } bidhaaIliyochaguliwaIdx=idx; safishaPunguzo(); rudishaChiniDefault(); var b=bidhaa[idx]; if(niMafutaBidhaa(b) || niBidhaaYaBei(b)){ onyeshaMafutaJuu(); } else { var anza=pataIdadiAnza(b); document.getElementById('idadiUza').value=anza; document.getElementById('idadiUzaJuu').value=anza; onyeshaIdadiJuu(); andikaRoboBilaKusafisha(); } hesabuChenchi(); sasishaRudiChini(); }
+ if(!bidhaa[idx]) return; if(bidhaa[idx].idadi<=0){ alert('IMEISHA!'); return; } bidhaaIliyochaguliwaIdx=idx; safishaPunguzo(); rudishaChiniDefault(); var b=bidhaa[idx]; if(niMafutaBidhaa(b) || niBidhaaYaBei(b)){ onyeshaMafutaJuu(); } else { var anza=pataIdadiAnza(b); document.getElementById('idadiUza').value=anza; document.getElementById('idadiUzaJuu').value=anza; onyeshaIdadiJuu(); andikaRoboBilaKusafisha(); } hesabuChenchi(); sasishaRudiChini(); 
+}
 
 
 function nambaKwaManeno(n){ var m=["","MOJA","MBILI","TATU","NNE","TANO","SITA","SABA","NANE","TISA","KUMI","KUMI NA MOJA","KUMI NA MBILI","KUMI NA TATU","KUMI NA NNE","KUMI NA TANO","KUMI NA SITA","KUMI NA SABA","KUMI NA NANE","KUMI NA TISA","ISHIRINI"]; if(n<=20) return m[n]; return ""+n; }
@@ -1668,7 +1256,6 @@ function badiliRobo(){ var v=+document.getElementById('idadiUza').value; if(!v) 
 function badiliRoboJuu(){ var v=+document.getElementById('idadiUzaJuu').value; if(!v) return; document.getElementById('idadiUza').value=v; andikaRobo(); }
 function ongezaRobo(){ var b=bidhaaIliyochaguliwa(); var hatua=b?pataHatua(b):0.25; wekaIdadi(Math.round((pataIdadi()+hatua)*100)/100); andikaRobo(); }
 function punguzaRobo(){ var b=bidhaaIliyochaguliwa(); var hatua=b?pataHatua(b):0.25; var anza=b?pataIdadiAnza(b):0.25; if(pataIdadi()<=anza) return; wekaIdadi(Math.round((pataIdadi()-hatua)*100)/100); andikaRobo(); }
-
 function rudishaChiniDefault(){ try{ document.getElementById('helaAliyotoa').value=""; document.getElementById('helaAliyotoaInput').value=""; document.getElementById('helaMafuta').value=""; document.getElementById('idadiMafuta').value=1; var b=bidhaaIliyochaguliwa(); var anza=b?pataIdadiAnza(b):0.25; document.getElementById('idadiUza').value=anza; document.getElementById('idadiUzaJuu').value=anza; }catch(e){} }
 function wekaHelaMafuta(kiasi, btn){
   safishaPunguzo();
@@ -1742,23 +1329,11 @@ function hesabuMafuta(){
   // ===== HII NDIO ILIKUWA INAKOSEKANA - sasa inarudisha kama hesabuPunguzo =====
   return {beiMpya:jm/mills||b.kuza, jumlaMpya:jm, faidaMpya:fm, punguzo:pz, idadi:mills, jinaIdadi:jinaIdadi, helaMoja:kiasi};
 }
-// ===== HESABU SIMPLE TU - BEI YA KUUZA x IDADI =====
-function hesabuPunguzo(){
-  if(hakunaBidhaa()) return null;
-  var b = bidhaaIliyochaguliwa(); // Bidhaa uliyochagua - mfano MCHELE
-  var idadi = +document.getElementById('idadiUzaJuu').value || +document.getElementById('idadiUza').value || 0.25; // 0.25
-  var jumla = Math.round(b.kuza * idadi); // 2000 x 0.25 = 500
-  var faida = Math.round((b.kuza - (b.nunua||0)) * idadi);
 
-  // Andika pale kwenye mstari wa IDADI
-  document.getElementById('jumlaHarakaJuu').innerText = "= " + jumla.toLocaleString() + "/=";
-  document.getElementById('jumlaHaraka').innerText = "= " + jumla.toLocaleString() + "/=";
-  var fd = document.getElementById('faidaDisplayJuu');
-  if(fd) fd.innerHTML = "FAIDA: " + faida.toLocaleString() + "/=";
 
-  return {beiMpya:b.kuza, jumlaMpya:jumla, faidaMpya:faida, punguzo:0, idadi:idadi, jinaIdadi:jinaKamiliKwaKipimo(b, idadi)};
-}
+function hesabuPunguzo(){ if(niKuuzaKwaBeiIliyochaguliwa()) return hesabuMafuta();
 
+if(hakunaBidhaa()) return null; var b=bidhaaIliyochaguliwa(); var idadi=pataIdadi(); var pz=+document.getElementById('punguzo').value||0; var jumlaKabla=Math.round(b.kuza*idadi); var jm=Math.max(0, jumlaKabla - pz); var beiNunuaJumla=Math.round(b.nunua*idadi); var faidaKabla=jumlaKabla - beiNunuaJumla; var fm=faidaKabla - pz; var bm=idadi>0 ? (jm/idadi) : b.kuza; document.getElementById('jumlaHaraka').innerText="= "+jm.toLocaleString()+"/="; document.getElementById('jumlaHarakaJuu').innerText="= "+jm.toLocaleString()+"/="; var divP=document.getElementById('matokeoPunguzo'); if(divP){ if(pz>0) divP.innerHTML="Kabla: "+jumlaKabla.toLocaleString()+"/= | Punguzo: -"+pz.toLocaleString()+"/= | Kulipa: "+jm.toLocaleString()+"/= | Faida: "+fm.toLocaleString()+"/="; else divP.innerHTML=""; } onyeshaFaida(fm, jm, beiNunuaJumla, jinaKamiliKwaKipimo(b, idadi)); hesabuChenchi(); return {beiMpya:bm,jumlaMpya:jm,faidaMpya:fm,punguzo:pz,idadi:idadi,jinaIdadi:jinaKamiliKwaKipimo(b,idadi)}; }
 // ===== KIKAPU - WATEJA WENGI - MPYA =====
 let jinaMtejaKikapu = ""; // Mteja gani tunamwekea bidhaa sasa
 
@@ -1774,7 +1349,7 @@ function badiliMtejaKikapu(){
   jinaMtejaKikapu = v;
   var el = document.getElementById('mtejaWaKikapuSasa');
   if(el) el.innerText = "Mteja wa sasa: " + jinaMtejaKikapu + " - Sasa weka bidhaa zake";
-  alert('✅ Sasa unawekea '+jinaMtejaKikapu+' - Chagua bidhaa, bonyeza WEKA KWENYE KIKAPU');
+alert('✅ Sasa unawekea '+jinaMtejaKikapu+' - Chagua bidhaa, chagua vipimo, halafu bonyeza KIKAPU');
 }
 function safishaJinaKikapu(){
   jinaMtejaKikapu = "";
@@ -1784,21 +1359,21 @@ function safishaJinaKikapu(){
 }
 
 // ===== WEKA KIKAPU - SASA INAWEKA NA JINA LA MTEJA =====
-// ===== WEKA KIKAPU - KIMYA KIMYA - HAKIFUNGUKI, HAKUNA ALERT =====
 function wekaKikapu(){
-  if(hakunaBidhaa()) return;
+  if(hakunaBidhaa()) return alert('Chagua bidhaa!');
   var b=bidhaa[bidhaaIliyochaguliwaIdx];
   var calc;
-  if(niKuuzaKwaBei(b)){ calc=hesabuMafuta(); }
+if(niKuuzaKwaBei(b)){ calc=hesabuMafuta(); }
   else calc=hesabuPunguzo();
-  if(!calc || !calc.idadi) return;
+  // ===== MPYA - Chukua jina la mteja - kama hakuandika, tunamwita MTEJA =====
   var jinaMteja = pataJinaMtejaKikapu();
   kikapu.push({jina:b.jina, idadi:calc.idadi, jinaIdadi:calc.jinaIdadi, bei:calc.beiMpya, jumla:calc.jumlaMpya, faida:calc.faidaMpya, punguzo:calc.punguzo, idx:bidhaaIliyochaguliwaIdx, helaMoja:calc.helaMoja, category:pataCategoryYaBidhaa(b), jinaMteja:jinaMteja});
   onyeshaKikapu();
   bidhaaIliyochaguliwaIdx=-1; onyeshaBidhaaGrid(); fichaVitendoJuu(); safishaPunguzo(); sasishaButtonZaUza();
-  // ❌ TUMEONDOA HIZI MBILI - Ndizo zilizokuwa zinakusumbua
-  // if(panelIliyofunguka!="kikapu"){ funguaPanel('kikapu'); } // <-- KIKAPU KISIFUNGUKA
-  // alert('✅ Imewekwa...'); // <-- HAKUNA ALERT
+  if(panelIliyofunguka!="kikapu"){
+
+ }
+  alert('✅ Imewekwa kwenye KIKAPU ya '+jinaMteja+' - '+b.jina+' '+calc.jinaIdadi);
 }
 function onyeshaKikapu(){
   var div=document.getElementById('orodhaKikapu');
@@ -2061,9 +1636,9 @@ function render(){ try{
       btn.className='bidhaaBtn'+(b.idadi<=0?' isha':'');
       btn.onclick=function(){ chaguaBidhaa(x.idx); };
       if(niMafutaBidhaa(b)){
-        btn.innerHTML="<b>"+b.jina+"</b>";
+        btn.innerHTML="<b>"+b.jina+"</b><small>"+b.kuza.toLocaleString()+"/= kwa "+pataKipimoKidogo(b)+" 1 | Baki "+formatStock(b)+"<br>"+pataKipimoKidogo(b)+" / "+pataKipimoKikubwa(b)+" | Bei: "+pataBeiZaBidhaa(b).join(', ')+"</small>";
       } else {
-         btn.innerHTML="<b>"+b.jina+"</b>";
+        btn.innerHTML="<b>"+b.jina+"</b><small>"+b.kuza.toLocaleString()+"/= | Baki "+formatStock(b)+"<br>"+pataKipimoKidogo(b)+" / "+pataKipimoKikubwa(b)+"</small>";
       }
       grid.appendChild(btn);
     });
@@ -2553,18 +2128,82 @@ function rudiKwenyeCategoryMuhimu(){
   render();
 }
 
-// ===== PENDING - FUNGUA / FUNGA KAMA WENZIE =====
-function funguaFungaPending(){
-  var box = document.getElementById('pendingJinaBox');
-  if(!box) return;
-  if(box.style.display === 'block'){
-    box.style.display = 'none';
-  } else {
-    if(typeof fungaPanelZote === 'function') fungaPanelZote();
-    box.style.display = 'block';
+// WEKA - HII MPYA - INA AKILI, HAIVUNJIKI KAMA BEI HAIJABONYEZWA
+function ongezaKikapuKimya(){
+  if(hakunaBidhaa()) return false;
+  var b = bidhaa[bidhaaIliyochaguliwaIdx];
+  var calc;
+  if(niKuuzaKwaBei(b)){ calc = hesabuMafuta(); }
+  else calc = hesabuPunguzo();
+
+  // KAMA CALC NI NULL - MAANA BEI HAIJABONYEZWA (MAFUTA) - SIMAMA, USIVUNJIKE
+  if(!calc || !calc.idadi){
+    alert('Bonyeza BEI kwanza! Mfano 1000, 2000 - halafu bonyeza KIKAPU tena');
+    return false;
   }
+
+  var jinaMteja = pataJinaMtejaKikapu();
+  kikapu.push({jina:b.jina, idadi:calc.idadi, jinaIdadi:calc.jinaIdadi, bei:calc.beiMpya, jumla:calc.jumlaMpya, faida:calc.faidaMpya, punguzo:calc.punguzo, idx:bidhaaIliyochaguliwaIdx, helaMoja:calc.helaMoja, category:pataCategoryYaBidhaa(b), jinaMteja:jinaMteja});
+    onyeshaKikapu();
+  sasishaNambaKikapu();
+
+  // KATHIBITISHO KIDOGO - KWA SABABU KIKAPU HAITAFUNGUKA
+  var toast = document.getElementById('toastKikapu');
+  if(!toast){
+    toast = document.createElement('div');
+    toast.id = 'toastKikapu';
+    toast.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#1565C0;color:white;padding:8px 14px;border-radius:20px;font-weight:bold;z-index:10000;font-size:13px';
+    document.body.appendChild(toast);
+  }
+  toast.innerText = '✅ ' + b.jina + ' ' + calc.jinaIdadi + ' umeingia kikapuni';
+  toast.style.display = 'block';
+  setTimeout(function(){ toast.style.display = 'none'; }, 1200);
+
+  return true;
 }
 
+function sasishaNambaKikapu(){
+  var n = kikapu.length;
+  var a = document.getElementById('idadiKikapuBar');
+  if(a) a.innerText = n;
+  var b = document.getElementById('idadiKikapuBarF');
+  if(b) b.innerText = n;
+}
+
+// WEKA - HII MPYA - KIMYA KABISA
+function funguaKikapuTu(){
+  var kunaBidhaa = !hakunaBidhaa();
+
+  // AKILI 1: CLICK INA BIDHAA -> POKEA KIMYA, USIFUNGUE KABISA, RUDI KWENYE BIDHAA
+  if(kunaBidhaa){
+    var imeingia = ongezaKikapuKimya();
+    if(!imeingia) return; // Kama BEI haijabonyezwa, simama hapo
+
+    // Safisha chaguo ili uendelee kuchagua bidhaa nyingine
+    bidhaaIliyochaguliwaIdx = -1;
+    onyeshaBidhaaGrid();
+    fichaVitendoJuu();
+    safishaPunguzo();
+
+    // HAKUNA KUFUNGUA HAPA - KIKAPU KINABAKI KIMEFUNGWA, KINAPOKEA TU
+    return;
+  }
+
+  // AKILI 2: CLICK HAINA BIDHAA -> SASA NDIO FUNGUKA / FUNGA, ONYESHA KILICHOPO NDANI
+  funguaPanel('kikapu');
+}
+
+
 </script>
+<!-- ===== FOOTER - LINK YA HARAKA - 4 TU ===== -->
+<div id="footerBar">
+  <!-- WEKA - HIZI MPYA - TOGGLE KAMA KIKAPU -->
+<button onclick="funguaFungaFooter('madeni')" id="t-madeniF">💳<br>MADENI</button>
+<button onclick="funguaFungaFooter('matumizi')" id="t-matumiziF">🧾<br>MATUMIZI</button>
+  <button id="btnPendingF" onclick="funguaFungaPending()">⏳<br>PENDING <span id="idadiPendingBarF">(0)</span></button>
+  <button id="btnKikapuF" onclick="funguaKikapuTu()">🧺<br>KIKAPU (<span id="idadiKikapuBarF">0</span>)</button>
+</div>
+
+</body>
 </body>
 </html>
