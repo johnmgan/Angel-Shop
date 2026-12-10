@@ -138,6 +138,85 @@ body{padding-bottom:70px !important}
 }
 #footerBar button.active{background:#000000 !important;color:#FFFFFF !important}
 
+/* TALLY - KUSHOTO CATEGORY, KULIA JEDWALI */
+#tallyCatKushoto button{width:100%;padding:10px 4px;font-size:13px;font-weight:bold;background:#fff;color:#000;border:2px solid #1565C0;border-radius:6px;cursor:pointer;margin:0;text-align:left}
+#tallyCatKushoto button.active-cat{background:#000 !important;color:#fff !important;border-color:#000 !important}
+
+/* TALLY MPYA - SIMU - KADI KADI */
+#tallyBox{display:flex;gap:6px;align-items:flex-start}
+#tallyCatKushoto{width:95px !important;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+#tallyCatKushoto button{width:100%;padding:9px 4px;font-size:12px;font-weight:bold;background:#fff;color:#000;border:2px solid #1565C0;border-radius:6px;margin:0;text-align:left}
+#tallyCatKushoto button.active-cat{background:#000 !important;color:#fff !important}
+#tallyJedwaliKulia{flex:1;min-width:0;overflow-x:hidden !important;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px}
+
+/* TALLY - NDOGO SANA - KWA SIMU */
+#tallyBox{display:flex;gap:3px !important;align-items:flex-start}
+#tallyCatKushoto{width:70px !important;flex-shrink:0;display:flex;flex-direction:column;gap:2px}
+#tallyCatKushoto button{padding:5px 2px !important;font-size:10px !important;border:1px solid #1565C0 !important;border-radius:3px !important;line-height:1.1 !important}
+
+/* TALLY - HAKUNA NAFASI KATIKATI */
+#tallyBox{gap:0 !important}
+#tallyJedwaliKulia{padding:0 !important;margin:0 !important}
+.tallyKadi{border:1px solid #000 !important;margin:0 !important;padding:0 !important;border-bottom:none !important}
+.tallyKadi:last-child{border-bottom:1px solid #000 !important}
+.tallyKadiJina{font-size:11px !important;padding:2px !important;margin:0 !important;border-bottom:1px solid #000 !important}
+.tallyVipimoGrid{display:grid !important;grid-template-columns:1fr 1fr 1fr 1fr 1fr !important;gap:0 !important;margin:0 !important;padding:0 !important;border-collapse:collapse !important}
+.tallyVipimoBtn{padding:1px 0 !important;margin:0 !important;font-size:10px !important;border:1px solid #000 !important;border-radius:0 !important;line-height:1 !important;border-top:none !important;border-left:none !important}
+/* Nyeusi ionekane wakati wa kubonyeza tu, sio permanent */
+.tallyVipimoBtn.has{background:#fff !important;color:#000 !important}
+.tallyVipimoBtn.flash{background:#000 !important;color:#fff !important}
+.tallyVipimoBtn.flash .tallyCnt{background:#fff !important;color:#000 !important}
+
+/* TALLY - BOLD JINA NA NAMBA */
+.tallyKadiJina{
+  font-weight:bold !important;
+  font-size:12px !important;
+}
+.tallyVipimoBtn{
+  font-weight:bold !important;
+  font-size:11px !important;
+  color:#000 !important;
+}
+.tallyVipimoBtn.has{
+  font-weight:bold !important;
+  color:#fff !important;
+}
+
+
+/* TALLY - COUNT PEMBENI */
+.tallyVipimoBtn{
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  padding:3px 3px !important;
+}
+.tallyVipimoBtn .tallyCnt{
+  font-weight:bold !important;
+  font-size:11px !important;
+  background:#1A7A3A !important;
+  color:#fff !important;
+  min-width:14px !important;
+  text-align:center !important;
+  border-radius:8px !important;
+  padding:0 3px !important;
+}
+.tallyVipimoBtn.has .tallyCnt{
+  background:#fff !important;
+  color:#000 !important;
+}
+/* TALLY - KITUFE CHA KUPUNGUZA */
+.tallyKulia{display:flex !important;align-items:center !important;gap:2px !important}
+.tallyMinus{
+  display:inline-block !important;
+  background:#d32f2f !important;
+  color:#fff !important;
+  font-weight:bold !important;
+  font-size:12px !important;
+  width:16px !important;height:16px !important;line-height:16px !important;
+  text-align:center !important;
+  border-radius:50% !important;
+}
+
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -157,6 +236,7 @@ body{padding-bottom:70px !important}
 <button onclick="show('bidhaa')" id="t-bidhaa">BIDHAA</button>
 <button onclick="show('mauzoList')" id="t-mauzoList">MAUZO</button>
 <button onclick="show('ripoti')" id="t-ripoti">RIPOTI</button>
+<button onclick="show('tally')" id="t-tally">TALLY</button>
 </div>
 
 <div id="uza" class="card">
@@ -458,6 +538,18 @@ Kuanzia: <input id="tareheKuanzia" type="date"> Mpaka: <input id="tareheMwisho" 
 </div>
 <button class="btn2" onclick="printRipoti()">PRINT / SHARE</button>
 <button class="btnRed" onclick="futaZote()">FUTA KILA KITU</button>
+</div>
+
+<div id="tally" class="card" style="display:none"><h3>📋 TALLY</h3>
+<div id="tallyBox" style="display:flex;gap:6px;align-items:flex-start">
+  <!-- KUSHOTO: CATEGORY - ZINABAKI HAPA DAIMA -->
+  <div id="tallyCatKushoto" style="width:110px;flex-shrink:0;display:flex;flex-direction:column;gap:4px"></div>
+
+  <!-- KULIA: JEDWALI LA BIDHAA ZA CATEGORY ULIYOCLICK -->
+  <div id="tallyJedwaliKulia" style="flex:1;overflow-x:auto;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px">
+    Chagua Category kushoto
+  </div>
+</div>
 </div>
 
 <script>
@@ -1203,7 +1295,8 @@ function funguaFungaFooter(sehemu){
 
 function show(id){
 
- var pages=['uza','bidhaa','mauzoList','matumizi','madeni','ripoti']; for(var i=0;i<pages.length;i++){ var el=document.getElementById(pages[i]); if(el) el.style.display=(pages[i]==id?'block':'none'); var tab=document.getElementById('t-'+pages[i]); if(tab){ if(pages[i]==id) tab.classList.add('active'); else tab.classList.remove('active'); } } if(id=='bidhaa'){ onyeshaOrodhaBidhaa(); } if(id=='madeni'){ onyeshaMadeni(); } if(id=='ripoti'){ ripotiLeo(); sasishaStatusAuto(); } 
+ var pages=['uza','bidhaa','mauzoList','matumizi','madeni','ripoti','tally'];
+  for(var i=0;i<pages.length;i++){ var el=document.getElementById(pages[i]); if(el) el.style.display=(pages[i]==id?'block':'none'); var tab=document.getElementById('t-'+pages[i]); if(tab){ if(pages[i]==id) tab.classList.add('active'); else tab.classList.remove('active'); } } if(id=='bidhaa'){ onyeshaOrodhaBidhaa(); } if(id=='madeni'){ onyeshaMadeni(); } if(id=='ripoti'){ ripotiLeo(); sasishaStatusAuto(); } if(id=='tally'){ onyeshaTallyCat(); }
 }
 
 function toISO(d){return new Date(d).toISOString().slice(0,10);}
@@ -2191,6 +2284,285 @@ function funguaKikapuTu(){
 
   // AKILI 2: CLICK HAINA BIDHAA -> SASA NDIO FUNGUKA / FUNGA, ONYESHA KILICHOPO NDANI
   funguaPanel('kikapu');
+}
+
+// ===== TALLY - CATEGORY KUSHOTO, JEDWALI KULIA =====
+var tallyCatIliyochaguliwa = "NAFAKA";
+var tallyCounts = {};
+try{ tallyCounts = JSON.parse(localStorage.getItem('angel_tally')||'{}'); }catch(e){ tallyCounts={}; }
+
+
+
+function beiYaTally(b, kipimo){
+  if(b.aina==="bei") return parseInt(kipimo);
+  if(b.aina==="maji") return parseInt(kipimo)*500;
+  if(kipimo==="1/4") return 0.25*b.beiKg;
+  if(kipimo==="1/2") return 0.5*b.beiKg;
+  if(kipimo==="3/4") return 0.75*b.beiKg;
+  return parseFloat(kipimo)*b.beiKg;
+}
+
+function onyeshaTallyCat(){
+  var cats = Object.keys(TALLY_CAT);
+  var html = "";
+  cats.forEach(function(c){
+    html += "<button class='"+(c===tallyCatIliyochaguliwa?"active-cat":"")+"' onclick=\"chaguaTallyCat('"+c+"')\">"+c+"</button>";
+  });
+  document.getElementById('tallyCatKushoto').innerHTML = html;
+  onyeshaTallyJedwali();
+}
+
+function chaguaTallyCat(c){
+  tallyCatIliyochaguliwa = c;
+  onyeshaTallyCat();
+}
+
+function futaTally(){ if(confirm('Futa tally zote?')){ tallyCounts={}; localStorage.removeItem('angel_tally'); onyeshaTallyJedwali(); } }
+function hifadhiTally(){
+  // Hapa baadaye tunaunganisha na mauzo yako ya zamani - kwa sasa inahifadhi tu
+  alert('Tally imehifadhiwa! Hatua inayofuata tunaunganisha na MAUZO');
+  tallyCounts={}; localStorage.removeItem('angel_tally'); onyeshaTallyJedwali();
+}
+
+
+var tallyCatIliyochaguliwa = "MUHIMU";
+var tallyCounts = {};
+try{ tallyCounts = JSON.parse(localStorage.getItem('angel_tally')||'{}'); }catch(e){ tallyCounts={}; }
+
+// Vipimo vya kila bidhaa - vinatoka kwenye bidhaa yenyewe, sio kuandikwa kwa mkono
+function vipimoVyaTally(b){
+  // 1. Kama bidhaa ina BEI ZAKE - mfano MAFUTA / DAGAA: 1000,1500,2000...
+  var beiZa = [];
+  try{ beiZa = pataBeiZaBidhaa(b) || []; }catch(e){ beiZa=[]; }
+  if(beiZa && beiZa.length>0) return beiZa.map(function(x){ return String(x); });
+
+  // 2. Kama ni KILO / LITA - mfano SUKARI, NGANO, SEMBE, MCHELE
+  var kip = "";
+  try{ kip = (pataKipimoKidogo(b)||"").toUpperCase(); }catch(e){}
+  if(kip==="KILO" || kip==="LITA" || kip==="KG"){
+    return ["1/4","1/2","3/4","1","2","3","4","5","6","7","8","9","10"];
+  }
+  // 3. Bidhaa nyingine - mfano MAJI, SABUNI, MIFUKO
+  return ["1","2","3","4","5","6","7","8","9","10"];
+}
+
+function beiYaTallyHalisi(b, kipimo){
+  // Kama kipimo ni BEI yenyewe - mfano MAFUTA 1000
+  var beiZa = [];
+  try{ beiZa = pataBeiZaBidhaa(b) || []; }catch(e){}
+  if(beiZa && beiZa.length>0) return parseInt(kipimo);
+
+  // Kama ni KILO - Bei = kipimo x kuza (bei ya kilo 1)
+  if(kipimo==="1/4") return 0.25 * (+b.kuza||0);
+  if(kipimo==="1/2") return 0.5 * (+b.kuza||0);
+  if(kipimo==="3/4") return 0.75 * (+b.kuza||0);
+  return parseFloat(kipimo) * (+b.kuza||0);
+}
+
+function onyeshaTallyCat(){
+  // Kushoto: MUHIMU kwanza, halafu categories zako zote
+  var cats = ["MUHIMU"].concat(categories || []);
+  var html = "";
+  cats.forEach(function(c){
+    html += "<button class='"+(c===tallyCatIliyochaguliwa?"active-cat":"")+"' onclick=\"chaguaTallyCat('"+c+"')\">"+(c==="MUHIMU"?"⭐ MUHIMU":c)+"</button>";
+  });
+  document.getElementById('tallyCatKushoto').innerHTML = html;
+  onyeshaTallyJedwali();
+}
+
+function chaguaTallyCat(c){
+  tallyCatIliyochaguliwa = c;
+  onyeshaTallyCat();
+}
+
+function onyeshaTallyJedwali(){
+  var list = bidhaa.map(function(b,idx){ return {b:b, idx:idx}; }).filter(function(x){
+    if(tallyCatIliyochaguliwa==="MUHIMU") return niMuhimu(x.b);
+    return pataCategoryYaBidhaa(x.b)===tallyCatIliyochaguliwa;
+  });
+
+  if(list.length===0){
+    document.getElementById('tallyJedwaliKulia').innerHTML = "Hakuna bidhaa.";
+    return;
+  }
+
+  var html = "";
+  list.forEach(function(x){
+    var b = x.b;
+    var vipimo = vipimoVyaTally(b);
+    html += "<div class='tallyKadi'>";
+    // JUU: JINA TU
+    html += "<div class='tallyKadiJina'>"+b.jina+"</div>";
+    // CHINI: VIPIMO TU - hakuna bei, hakuna x, hakuna baki
+    html += "<div class='tallyVipimoGrid'>";
+    vipimo.forEach(function(k){
+      var key = b.jina+"|"+k;
+      var cnt = tallyCounts[key]||0;
+      // Kama imebonyezwa, inakuwa nyeusi kidogo kuonyesha imeshabonyezwa - lakini haandiki x
+
+        html += "<div class='tallyVipimoBtn' data-key=\""+b.jina+"|"+k+"\" onclick=\"bonyezaTally(this,'"+b.jina.replace(/'/g,"")+"','"+k+"')\"><span>"+k+"</span><span class='tallyKulia'><span class='tallyCnt'>"+(cnt>0?cnt:"")+"</span>"+(cnt>0?"<span class='tallyMinus' onclick=\"event.stopPropagation();punguzaTally('"+b.jina.replace(/'/g,"")+"','"+k+"')\">-</span>":"")+"</span></div>";
+
+
+    });
+    html += "</div></div>";
+  });
+
+// JUMLA YA PESA YA TALLY
+var jumlaTally = 0;
+Object.keys(tallyCounts).forEach(function(key){
+  var parts = key.split("|");
+  var jinaB = parts[0];
+  var kipimoB = parts[1];
+  var cntB = tallyCounts[key] || 0;
+
+  // Tafuta bidhaa yenyewe
+  var bTally = null;
+  for(var i=0;i<bidhaa.length;i++){ if(bidhaa[i].jina===jinaB){ bTally=bidhaa[i]; break; } }
+  if(!bTally) return;
+
+  var beiMoja = 0;
+  try{
+    if(typeof beiYaTallyHalisi === 'function') beiMoja = beiYaTallyHalisi(bTally, kipimoB);
+    else if(typeof beiYaTally === 'function') beiMoja = beiYaTally(bTally, kipimoB);
+    else {
+      // Fallback - kama hizo function hazipo
+      if(kipimoB==="1/4") beiMoja = 0.25*(+bTally.kuza||0);
+      else if(kipimoB==="1/2") beiMoja = 0.5*(+bTally.kuza||0);
+      else if(kipimoB==="3/4") beiMoja = 0.75*(+bTally.kuza||0);
+      else beiMoja = parseFloat(kipimoB||0)*(+bTally.kuza||0) || parseInt(kipimoB||0);
+    }
+  }catch(e){ beiMoja = 0; }
+
+  jumlaTally += beiMoja * cntB;
+});
+
+// ONYESHA JUMLA CHINI
+html += "<div style='background:#000;color:#fff;text-align:center;padding:8px 4px;margin-top:6px;font-weight:bold;font-size:14px;border-radius:4px'>JUMLA TALLY: "+jumlaTally.toLocaleString()+"/=</div>";
+html += "<div style='display:flex;gap:6px;margin-top:6px'><button onclick='hifadhiTally()' style='background:#1A7A3A;flex:1'>HIFADHI</button><button onclick='futaTally()' style='background:#d32f2f;flex:1'>FUTA</button></div>";
+
+document.getElementById('tallyJedwaliKulia').innerHTML = html;
+
+  document.getElementById('tallyJedwaliKulia').innerHTML = html;
+}
+function bonyezaTally(el, jina, kipimo){
+  var key = jina+"|"+kipimo;
+  tallyCounts[key] = (tallyCounts[key]||0)+1;
+  localStorage.setItem('angel_tally', JSON.stringify(tallyCounts));
+
+  // RENDER UPYA MARA MOJA - ili count NA minus (-) vitokee papo hapo
+  onyeshaTallyJedwali();
+
+  // Tafuta kisanduku kipya kilichorenderiwa, kiweke flash nyeusi 300ms
+  var mpya = document.querySelector('[data-key="'+key+'"]');
+  if(mpya){
+    mpya.classList.add('flash');
+    setTimeout(function(){ mpya.classList.remove('flash'); }, 300);
+  }
+}
+function punguzaTally(jina, kipimo){
+  var key = jina+"|"+kipimo;
+  tallyCounts[key] = (tallyCounts[key]||0)-1;
+  if(tallyCounts[key] <= 0) delete tallyCounts[key];
+  localStorage.setItem('angel_tally', JSON.stringify(tallyCounts));
+  onyeshaTallyJedwali();
+}
+function futaTally(){ if(confirm('Futa tally zote?')){ tallyCounts={}; localStorage.removeItem('angel_tally'); onyeshaTallyJedwali(); } }
+
+function hifadhiTally(){
+  var keys = Object.keys(tallyCounts);
+  if(keys.length===0) return alert('Hakuna chochote cha kuhifadhi - tally kwanza!');
+
+  var jumlaYote = 0;
+  var muhtasari = "";
+
+  keys.forEach(function(key){
+    var parts = key.split("|");
+    var jinaB = parts[0];
+    var kipimoB = parts[1];
+    var cntB = tallyCounts[key] || 0;
+    if(cntB <= 0) return;
+
+    // Tafuta bidhaa
+    var b = null;
+    for(var i=0;i<bidhaa.length;i++){ if(bidhaa[i].jina===jinaB){ b=bidhaa[i]; break; } }
+    if(!b) return;
+
+    // Bei ya kipimo kimoja
+    var beiMoja = 0;
+    try{
+      if(typeof beiYaTallyHalisi === 'function') beiMoja = beiYaTallyHalisi(b, kipimoB);
+      else {
+        if(kipimoB==="1/4") beiMoja = 0.25*(+b.kuza||0);
+        else if(kipimoB==="1/2") beiMoja = 0.5*(+b.kuza||0);
+        else if(kipimoB==="3/4") beiMoja = 0.75*(+b.kuza||0);
+        else beiMoja = parseFloat(kipimoB||0)*(+b.kuza||0) || parseInt(kipimoB||0);
+      }
+    }catch(e){ beiMoja = 0; }
+
+    var jumlaHii = beiMoja * cntB;
+    jumlaYote += jumlaHii;
+
+    // Idadi ya kuondoa kwenye stock
+    var idadiHii = 0;
+    if(kipimoB==="1/4") idadiHii = 0.25*cntB;
+    else if(kipimoB==="1/2") idadiHii = 0.5*cntB;
+    else if(kipimoB==="3/4") idadiHii = 0.75*cntB;
+    else if(!isNaN(parseFloat(kipimoB))){
+      // Kama ni MAFUTA - kipimo ni BEI (1000, 2000) - idadi ni mara ngapi tu
+      var beiZa = [];
+      try{ beiZa = pataBeiZaBidhaa(b) || []; }catch(e){}
+      if(beiZa && beiZa.length>0) idadiHii = cntB;
+      else idadiHii = parseFloat(kipimoB)*cntB;
+    } else idadiHii = cntB;
+
+    // Faida
+    var nunuaMoja = +b.nunua || 0;
+    var faidaHii = 0;
+    try{
+      var beiZa2 = [];
+      try{ beiZa2 = pataBeiZaBidhaa(b) || []; }catch(e){}
+      if(beiZa2 && beiZa2.length>0){
+        // MAFUTA - faida haijulikani vizuri hapa, weka 0 ili isiharibu ripoti
+        faidaHii = 0;
+      } else {
+        // KILO - faida = (kuza - nunua) x idadi
+        // Kama nunua ni ya kilo 1, sawa. Kama ni ya kitu kingine, itakuwa approx.
+        faidaHii = ((+b.kuza||0) - nunuaMoja) * idadiHii;
+      }
+    }catch(e){ faidaHii = 0; }
+
+    // 1. Punguza stock
+    if(b.idadi != null) b.idadi = Math.max(0, Math.round((b.idadi - idadiHii)*1000)/1000);
+
+    // 2. Ingiza kwenye MAUZO - format sawa na UZA ya kawaida
+    mauzo.push({
+      jina: b.jina + " (" + kipimoB + " x " + cntB + ")",
+      idadi: idadiHii,
+      jumla: jumlaHii,
+      faida: faidaHii,
+      tarehe: new Date().toDateString(),
+      saa: new Date().toLocaleTimeString(),
+      iso: toISO(new Date()),
+      punguzo: 0,
+      bei: beiMoja,
+      category: (typeof pataCategoryYaBidhaa === 'function' ? pataCategoryYaBidhaa(b) : (b.category||"")),
+      muuzaji: (typeof jinaMuuzaji !== 'undefined' ? (jinaMuuzaji||"?") : "?")
+    });
+
+    muhtasari += b.jina + " " + kipimoB + " x " + cntB + " = " + jumlaHii.toLocaleString() + "/=\n";
+  });
+
+  // Hifadhi kwenye simu + Firebase kama UZA ya kawaida
+  try{ save(); }catch(e){}
+  try{ if(typeof onyeshaBidhaaGrid === 'function') onyeshaBidhaaGrid(); }catch(e){}
+  try{ if(typeof onyeshaMauzo === 'function') onyeshaMauzo(); }catch(e){}
+
+  // Safisha tally
+  tallyCounts = {};
+  localStorage.removeItem('angel_tally');
+  onyeshaTallyJedwali();
+
+  alert('✅ Tally imehifadhiwa kwenye MAUZO!\n\n' + muhtasari + '\nJUMLA: ' + jumlaYote.toLocaleString() + '/=');
 }
 
 
