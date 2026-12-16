@@ -241,37 +241,24 @@ body{padding-bottom:70px !important}
 <button onclick="show('tallyPicha')" id="t-tallyPicha">📸 TALLY PICHA</button>
 </div>
 
-<!-- ===== TALLY PICHA - IKO HAPA, NJE YA TABS ===== -->
 <div id="tallyPicha" class="card" style="display:none">
   <h3>📸 TALLY PICHA</h3>
-<!-- BUTTON YA CAMERA - INAFUNGUA CAMERA MOJA KWA MOJA -->
-<!-- ===== CAMERA YA APP YENYEWE - HAITUMII GALLERY ===== -->
-<button onclick="funguaCameraTally()" style="background:#1565C0;font-size:16px;padding:14px">📸 FUNGUA CAMERA</button>
-
-<div id="tallyCameraBox" style="display:none;margin-top:8px">
-  <video id="tallyCameraVideo" autoplay playsinline style="width:100%;border-radius:10px;background:#000"></video>
-  <div style="display:flex;gap:6px;margin-top:6px">
-    <button onclick="pigaPichaTally()" style="background:#1A7A3A;flex:1">📸 PIGA PICHA</button>
-    <button onclick="fungaCameraTally()" style="background:#d32f2f;flex:1">❌ FUNGA CAMERA</button>
+  <button onclick="funguaCameraTally()" style="background:#1565C0;font-size:16px;padding:14px">📸 FUNGUA CAMERA</button>
+  <div id="tallyCameraBox" style="display:none;margin-top:8px">
+    <video id="tallyCameraVideo" autoplay playsinline style="width:100%;border-radius:10px;background:#000"></video>
+    <div style="display:flex;gap:6px;margin-top:6px">
+      <button onclick="pigaPichaTally()" style="background:#1A7A3A;flex:1">📸 PIGA PICHA</button>
+      <button onclick="fungaCameraTally()" style="background:#d32f2f;flex:1">❌ FUNGA CAMERA</button>
+    </div>
   </div>
-</div>
-
-<canvas id="tallyCameraCanvas" style="display:none"></canvas>
-<img id="tallyPichaPreviewImg" style="display:none;width:100%;margin-top:6px;border-radius:8px">
-
-<!-- Gallery bado ipo, lakini ndogo chini -->
-<button onclick="document.getElementById('tallyPichaGalleryInput').click()" style="background:#666;font-size:12px;padding:8px;margin-top:8px">🖼️ AU CHAGUA KUTOKA GALLERY</button>
-<input type="file" id="tallyPichaGalleryInput" accept="image/*" onchange="chaguaPichaTally(event)" style="display:none">
-
-<!-- BUTTON YA GALLERY - Kama anataka picha iliyopo tayari -->
-<button onclick="document.getElementById('tallyPichaGalleryInput').click()" style="background:#666;font-size:13px;padding:10px">🖼️ CHAGUA KUTOKA GALLERY</button>
-<input type="file" id="tallyPichaGalleryInput" accept="image/*" onchange="chaguaPichaTally(event)" style="display:none">
-  <img id="tallyPichaPreviewImg" style="display:none;width:100%;margin-top:6px">
+  <canvas id="tallyCameraCanvas" style="display:none"></canvas>
+  <img id="tallyPichaPreviewImg" style="display:none;width:100%;margin-top:6px;border-radius:8px">
+  <button onclick="document.getElementById('tallyPichaGalleryInput').click()" style="background:#666;font-size:12px;padding:8px;margin-top:8px">🖼️ AU CHAGUA KUTOKA GALLERY</button>
+  <input type="file" id="tallyPichaGalleryInput" accept="image/*" onchange="chaguaPichaTally(event)" style="display:none">
   <div id="tallyPichaStatus">Bado hakuna picha.</div>
-  <button onclick="somaPichaTally()" style="background:#EF6C00">👁️ SOMA PICHA</button>
+  <button onclick="somaPichaLowQuality()" style="background:#EF6C00">👁️ SOMA PICHA</button>
   <textarea id="tallyPichaMaandishi" rows="6" placeholder="Mfano:
-SUKARI 1/4 x 8
-SUKARI 1/2 x 5" oninput="onyeshaTallyPichaPreview()"></textarea>
+SUKARI 1/4 x 8" oninput="onyeshaTallyPichaPreview()"></textarea>
   <button onclick="onyeshaTallyPichaPreview()" style="background:#222">🔄 ONYESHA KAMA TALLY</button>
   <div id="tallyPichaPreviewTally">Bado hakuna picha.</div>
   <div id="tallyPichaJumla" style="display:none;font-weight:bold;text-align:center;background:#1565C0;color:#fff;padding:8px"></div>
@@ -2608,7 +2595,7 @@ function hifadhiTally(){
   alert('✅ Tally imehifadhiwa kwenye MAUZO!\n\n' + muhtasari + '\nJUMLA: ' + jumlaYote.toLocaleString() + '/=');
 }
 
-// ===== TALLY PICHA - FIXED V9 =====
+// ===== TALLY PICHA - FIXED - ID MOJA TU =====
 var tallyPichaDataUrl = "";
 var tallyPichaDraft = {};
 
@@ -2620,75 +2607,130 @@ function chaguaPichaTally(ev){
     tallyPichaDataUrl = e.target.result;
     var img = document.getElementById('tallyPichaPreviewImg');
     if(img){ img.src = tallyPichaDataUrl; img.style.display='block'; }
-    document.getElementById('tallyPichaStatus').innerText = "Picha imechaguliwa. Bonyeza SOMA PICHA au andika mwenyewe chini.";
+    document.getElementById('tallyPichaStatus').innerText = "Picha imechaguliwa. Bonyeza SOMA PICHA.";
   };
   r.readAsDataURL(f);
 }
 
-async function somaPichaTally(){
+function somaPichaLowQuality(){
   if(!tallyPichaDataUrl) return alert('Weka picha kwanza!');
-  var st = document.getElementById('tallyPichaStatus');
-  st.innerText = "⏳ Inasoma...";
-  try{
-    var res = await Tesseract.recognize(tallyPichaDataUrl, 'eng');
-    document.getElementById('tallyPichaMaandishi').value = (res.data.text||"").toUpperCase();
-    st.innerText = "✅ Imesoma! Rekebisha kama kuna kosa, halafu ONYESHA KAMA TALLY.";
-    onyeshaTallyPichaPreview();
-  }catch(e){
-    st.innerText = "❌ Imeshindwa. Andika mwenyewe chini.";
-  }
+  document.getElementById('tallyPichaStatus').innerText = "⏳ Inasafisha picha...";
+  var img = new Image();
+  img.onerror = function(){ document.getElementById('tallyPichaStatus').innerText = "❌ Picha imeharibika. Piga tena."; };
+  img.onload = function(){
+    var c0 = document.createElement('canvas');
+    c0.width = img.width; c0.height = img.height;
+    var ctx0 = c0.getContext('2d');
+    ctx0.drawImage(img,0,0);
+    var d0 = ctx0.getImageData(0,0,c0.width,c0.height).data;
+    var minX=c0.width, minY=c0.height, maxX=0, maxY=0;
+    for(var y=0;y<c0.height;y+=2){
+      for(var x=0;x<c0.width;x+=2){
+        var i=(y*c0.width+x)*4;
+        var gray = 0.299*d0[i]+0.587*d0[i+1]+0.114*d0[i+2];
+        if(gray < 190){
+          if(x<minX) minX=x; if(x>maxX) maxX=x;
+          if(y<minY) minY=y; if(y>maxY) maxY=y;
+        }
+      }
+    }
+    minX = Math.max(0, minX-20); minY = Math.max(0, minY-20);
+    maxX = Math.min(c0.width, maxX+20); maxY = Math.min(c0.height, maxY+20);
+    var w = maxX-minX, h = maxY-minY;
+    if(w<50 || h<50){ document.getElementById('tallyPichaStatus').innerText = "❌ Hakuna maandishi. Piga tena karibu."; return; }
+    var c = document.createElement('canvas');
+    var SCALE = 2.5;
+    c.width = w * SCALE; c.height = h * SCALE;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img, minX, minY, w, h, 0, 0, c.width, c.height);
+    var imgData = ctx.getImageData(0,0,c.width,c.height);
+    var d = imgData.data;
+    for(var i=0;i<d.length;i+=4){
+      var gray = 0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+      var v = gray < 205 ? 0 : 255;
+      d[i]=d[i+1]=d[i+2]=v;
+    }
+    ctx.putImageData(imgData,0,0);
+    var safi = c.toDataURL('image/png');
+    var prev = document.getElementById('tallyPichaPreviewImg');
+    if(prev){ prev.src = safi; prev.style.display='block'; }
+    document.getElementById('tallyPichaStatus').innerText = "⏳ Inasoma maandishi...";
+    Tesseract.recognize(safi, 'eng', {
+      tessedit_pageseg_mode: '6',
+      tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/ X'
+    }).then(function(result){
+      var txt = (result.data.text||"").toUpperCase().replace(/MFANO.*/g,"").trim();
+      // FIX KUBWA: Tunaandika kwenye ID SAHIHI - tallyPichaMaandishi
+      document.getElementById('tallyPichaMaandishi').value = txt;
+      document.getElementById('tallyPichaStatus').innerText = "✅ Imesoma! Angalia hapa chini, rekebisha kama kuna kosa, halafu ONYESHA KAMA TALLY.";
+      onyeshaTallyPichaPreview();
+    }).catch(function(){
+      document.getElementById('tallyPichaStatus').innerText = "❌ Imeshindwa kusoma. Andika mwenyewe chini.";
+    });
+  };
+  img.src = tallyPichaDataUrl;
 }
 
 function onyeshaTallyPichaPreview(){
-  var txt = document.getElementById('tallyPichaMaandishi').value || "";
+  // FIX KUBWA: Tunasoma kutoka ID SAHIHI
+  var raw = document.getElementById('tallyPichaMaandishi').value.toUpperCase();
+  raw = raw.replace(/MFANO.*/g,"");
+  var lines = raw.split("\n");
   tallyPichaDraft = {};
-  var imeshindikana = [];
-  txt.split("\n").forEach(function(mstari){
-    var line = mstari.trim().toUpperCase();
-    if(!line) return;
+  var found = 0;
+  var html = "";
+  var jumla = 0;
+  for(var li=0; li<lines.length; li++){
+    var line = lines[li].trim();
+    if(!line) continue;
+    var clean = line.replace(/\s+/g,"");
+    // Inashughulikia MAFUTA1000X6 na MAFUTA 1000X6 zote
+    var m = clean.match(/([A-Z]+)(\d+\/\d+|\d+)X(\d+)/);
+    if(!m) continue;
+    var jina = m[1], kipimo = m[2], cnt = parseInt(m[3]);
     var b = null;
-    for(var i=0;i<bidhaa.length;i++){ if(line.indexOf(bidhaa[i].jina.toUpperCase())!==-1){ b=bidhaa[i]; break; } }
-    if(!b){ imeshindikana.push(mstari); return; }
-    var kipimo = null;
-    var m = line.match(/3\/4|1\/2|1\/4/);
-    if(m) kipimo = m[0];
-    else {
-var mBei = line.match(/(500|1000|1500|2000|3000|5000|10000)/);
-      if(mBei) kipimo = mBei[0];
-      else { var mN = line.match(/\b(\d+)\b/); kipimo = mN ? mN[1] : "1"; }
+    for(var i=0;i<bidhaa.length;i++){
+      var bj = bidhaa[i].jina.toUpperCase().replace(/\s+/g,"");
+      if(bj===jina || bj.indexOf(jina)!==-1 || jina.indexOf(bj)!==-1){ b = bidhaa[i]; break; }
     }
-    var cnt = 1;
-  var mX = line.match(/X\s*(\d+)|X(\d+)/);
-if(mX) cnt = parseInt(mX[1] || mX[2]);
-    if(mX) cnt = parseInt(mX[1]);
-    if(cnt<=0) cnt=1; if(cnt>100) cnt=100;
+    if(!b) continue;
     var key = b.jina + "|" + kipimo;
-    tallyPichaDraft[key] = (tallyPichaDraft[key]||0) + cnt;
-  });
-  var html = ""; var jumla = 0;
+    if(!tallyPichaDraft[key]) tallyPichaDraft[key] = {bidhaa:b, kipimo:kipimo, count:0};
+    tallyPichaDraft[key].count += cnt;
+    found++;
+  }
+  if(found===0){
+    document.getElementById('tallyPichaPreviewTally').innerHTML = "❌ Hakuna kilichoeleweka. Andika: MAFUTA1000X6";
+    document.getElementById('tallyPichaJumla').style.display='none';
+    return;
+  }
+  // Onyesha preview hapa hapa kwenye TALLY PICHA - sio kwenye TALLY nyingine
   Object.keys(tallyPichaDraft).forEach(function(key){
-    var p = key.split("|");
-    var b2 = null; for(var k=0;k<bidhaa.length;k++){ if(bidhaa[k].jina===p[0]){ b2=bidhaa[k]; break; } }
-    if(!b2) return;
-    var beiMoja = 0; try{ beiMoja = beiYaTallyHalisi(b2, p[1]); }catch(e){}
-    var jumlaHii = beiMoja * tallyPichaDraft[key]; jumla += jumlaHii;
-    html += "<div style='display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 2px;font-size:13px'><span><b>"+p[0]+"</b> - "+p[1]+"</span><span><b>x "+tallyPichaDraft[key]+"</b> = "+jumlaHii.toLocaleString()+"/=</span></div>";
+    var it = tallyPichaDraft[key];
+    var bei = 0;
+    try{ bei = beiYaTallyHalisi(it.bidhaa, it.kipimo); }catch(e){ bei = 0; }
+    var sub = bei * it.count;
+    jumla += sub;
+    html += "<div style='display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee'><span><b>"+it.bidhaa.jina+" "+it.kipimo+" X "+it.count+"</b></span><span><b>"+sub.toLocaleString()+"/=</b></span></div>";
   });
-  if(!html) html = "<div style='color:#888'>Hakuna kilichoeleweka. Rekebisha maandishi juu.</div>";
-  if(imeshindikana.length>0) html += "<div style='color:#d32f2f;font-size:12px'>⚠️ Haikuelewa: "+imeshindikana.join(", ")+"</div>";
   document.getElementById('tallyPichaPreviewTally').innerHTML = html;
-  var jEl = document.getElementById('tallyPichaJumla');
-  jEl.style.display = 'block';
-  jEl.innerText = "JUMLA: " + jumla.toLocaleString() + "/=";
+  var j = document.getElementById('tallyPichaJumla');
+  j.style.display='block';
+  j.innerText = "JUMLA: " + jumla.toLocaleString() + "/=";
+  document.getElementById('tallyPichaStatus').innerText = "✅ Imehesabiwa! Bonyeza PELEKA KWENYE TALLY.";
 }
 
 function pelekaTallyPichaKwenyeTally(){
-  if(Object.keys(tallyPichaDraft).length===0) return alert('Hakuna chochote! Andika kwanza na bonyeza ONYESHA.');
-  if(!confirm('Umeona preview? Peleka kwenye TALLY?')) return;
+  if(Object.keys(tallyPichaDraft).length===0) return alert('Hakuna chochote! Bonyeza ONYESHA kwanza.');
+  if(!confirm('Peleka kwenye TALLY?')) return;
   Object.keys(tallyPichaDraft).forEach(function(key){
-    tallyCounts[key] = (tallyCounts[key]||0) + tallyPichaDraft[key];
+    var it = tallyPichaDraft[key];
+    // tallyCounts ya TALLY ya kawaida inategemea structure yake - tunaweka kwa key ile ile
+    if(!tallyCounts[key]) tallyCounts[key] = {bidhaa:it.bidhaa, kipimo:it.kipimo, count:0};
+    tallyCounts[key].count += it.count;
   });
-  localStorage.setItem('angel_tally', JSON.stringify(tallyCounts));
+  try{ localStorage.setItem('angel_tally', JSON.stringify(tallyCounts)); }catch(e){}
   alert('✅ Imepelekwa kwenye TALLY!');
   show('tally'); onyeshaTallyJedwali();
 }
@@ -2697,11 +2739,12 @@ function futaTallyPicha(){
   tallyPichaDraft = {}; tallyPichaDataUrl = "";
   document.getElementById('tallyPichaMaandishi').value = "";
   document.getElementById('tallyPichaPreviewTally').innerHTML = "Bado hakuna picha.";
-  document.getElementById('tallyPichaJumla').style.display = 'none';
+  document.getElementById('tallyPichaJumla').style.display='none';
   var img = document.getElementById('tallyPichaPreviewImg'); if(img) img.style.display='none';
 }
 
-// ===== CAMERA YA APP - getUserMedia =====
+
+
 var tallyCameraStream = null;
 
 async function funguaCameraTally(){
@@ -2739,6 +2782,7 @@ function pigaPichaTally(){
   document.getElementById('tallyPichaStatus').innerText = "✅ Picha imepigwa! Sasa bonyeza SOMA PICHA.";
   fungaCameraTally();
 }
+// ===== LOW QUALITY MODE - APP INAONA KAMA BINADAMU =====
 
 function fungaCameraTally(){
   if(tallyCameraStream){
