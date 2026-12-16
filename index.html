@@ -2673,52 +2673,74 @@ function somaPichaLowQuality(){
 }
 
 function onyeshaTallyPichaPreview(){
-  // FIX KUBWA: Tunasoma kutoka ID SAHIHI
-  var raw = document.getElementById('tallyPichaMaandishi').value.toUpperCase();
+  var box = document.getElementById('tallyPichaMaandishi');
+  if(!box) return alert('Textarea haipo!');
+  var raw = box.value.toUpperCase();
   raw = raw.replace(/MFANO.*/g,"");
   var lines = raw.split("\n");
   tallyPichaDraft = {};
   var found = 0;
   var html = "";
   var jumla = 0;
+  var debug = "";
+
+  // DEBUG: Onyesha kama bidhaa zimepakiwa au la
+  if(!window.bidhaa || bidhaa.length===0){
+    document.getElementById('tallyPichaStatus').innerText = "⚠️ Bidhaa bado hazijapakiwa kutoka Firebase. Subiri sekunde 5, halafu bonyeza ONYESHA tena. Kama bado, funga App, fungua tena ukiwa na Internet.";
+    // Bado tunaendelea - hatusimami, tunaonyesha kwa kutumia jina tu
+  }
+
   for(var li=0; li<lines.length; li++){
     var line = lines[li].trim();
     if(!line) continue;
     var clean = line.replace(/\s+/g,"");
-    // Inashughulikia MAFUTA1000X6 na MAFUTA 1000X6 zote
     var m = clean.match(/([A-Z]+)(\d+\/\d+|\d+)X(\d+)/);
-    if(!m) continue;
+    if(!m){ debug += "Haikueleweka: " + line + " | "; continue; }
     var jina = m[1], kipimo = m[2], cnt = parseInt(m[3]);
+
+    // Tafuta bidhaa - kama haipo, tumia jina lenyewe kama bidhaa ya muda
     var b = null;
-    for(var i=0;i<bidhaa.length;i++){
-      var bj = bidhaa[i].jina.toUpperCase().replace(/\s+/g,"");
-      if(bj===jina || bj.indexOf(jina)!==-1 || jina.indexOf(bj)!==-1){ b = bidhaa[i]; break; }
+    if(window.bidhaa){
+      for(var i=0;i<bidhaa.length;i++){
+        var bj = (bidhaa[i].jina||"").toUpperCase().replace(/\s+/g,"");
+        if(bj===jina || bj.indexOf(jina)!==-1 || jina.indexOf(bj)!==-1){ b = bidhaa[i]; break; }
+      }
     }
-    if(!b) continue;
+    if(!b){
+      // Fallback ya Simu: Unda bidhaa ya muda ili hesabu isisimame
+      b = {jina: jina, bei: 0};
+      debug += "Bidhaa haikupatikana: " + jina + " | ";
+    }
     var key = b.jina + "|" + kipimo;
     if(!tallyPichaDraft[key]) tallyPichaDraft[key] = {bidhaa:b, kipimo:kipimo, count:0};
     tallyPichaDraft[key].count += cnt;
     found++;
   }
+
   if(found===0){
-    document.getElementById('tallyPichaPreviewTally').innerHTML = "❌ Hakuna kilichoeleweka. Andika: MAFUTA1000X6";
+    document.getElementById('tallyPichaPreviewTally').innerHTML = "❌ Hakuna kilichoeleweka.<br><small>"+debug+"</small><br><br>Maandishi yaliyosomwa:<br><b>"+raw.replace(/\n/g,"<br>")+"</b>";
     document.getElementById('tallyPichaJumla').style.display='none';
     return;
   }
-  // Onyesha preview hapa hapa kwenye TALLY PICHA - sio kwenye TALLY nyingine
+
   Object.keys(tallyPichaDraft).forEach(function(key){
     var it = tallyPichaDraft[key];
     var bei = 0;
-    try{ bei = beiYaTallyHalisi(it.bidhaa, it.kipimo); }catch(e){ bei = 0; }
+    // Jaribu kupata bei, kama imeshindwa weka 0, usisimamishe App
+    try{
+      if(typeof beiYaTallyHalisi === 'function') bei = beiYaTallyHalisi(it.bidhaa, it.kipimo) || 0;
+      else if(it.bidhaa.bei) bei = it.bidhaa.bei;
+    }catch(e){ bei = 0; }
     var sub = bei * it.count;
     jumla += sub;
     html += "<div style='display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee'><span><b>"+it.bidhaa.jina+" "+it.kipimo+" X "+it.count+"</b></span><span><b>"+sub.toLocaleString()+"/=</b></span></div>";
   });
+
   document.getElementById('tallyPichaPreviewTally').innerHTML = html;
   var j = document.getElementById('tallyPichaJumla');
   j.style.display='block';
   j.innerText = "JUMLA: " + jumla.toLocaleString() + "/=";
-  document.getElementById('tallyPichaStatus').innerText = "✅ Imehesabiwa! Bonyeza PELEKA KWENYE TALLY.";
+  document.getElementById('tallyPichaStatus').innerText = "✅ Imehesabiwa! " + (debug ? debug : "");
 }
 
 function pelekaTallyPichaKwenyeTally(){
