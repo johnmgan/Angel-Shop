@@ -260,6 +260,7 @@ body{padding-bottom:70px !important}
   <textarea id="tallyPichaMaandishi" rows="6" placeholder="Mfano:
 SUKARI 1/4 x 8" oninput="onyeshaTallyPichaPreview()"></textarea>
   <button onclick="onyeshaTallyPichaPreview()" style="background:#222">🔄 ONYESHA KAMA TALLY</button>
+  <button onclick="safishaTallyIliyoharibika()" style="background:#d32f2f">🧹 SAFISHA TALLY ILIYOHARIBIKA</button>
   <div id="tallyPichaPreviewTally">Bado hakuna picha.</div>
   <div id="tallyPichaJumla" style="display:none;font-weight:bold;text-align:center;background:#1565C0;color:#fff;padding:8px"></div>
   <div style="display:flex;gap:6px">
@@ -1787,6 +1788,21 @@ pakiaLocal();
 if(imeunganishwa){ sikilizaFirebase(); } else { render(); }
 render(); onyeshaMadeni(); ripotiLeo(); show('uza'); sasishaStatusAuto();
 hesabuGuniaFomu(); hesabuMafutaFomu();
+function safishaTallyIliyoharibika(){
+  var zilizorekebishwa = 0;
+  Object.keys(tallyCounts).forEach(function(key){
+    var v = tallyCounts[key];
+    // Kama ni Object - toa namba tu ndani yake
+    if(v && typeof v === 'object'){
+      var c = v.count || v.cnt || 0;
+      tallyCounts[key] = c;
+      zilizorekebishwa++;
+    }
+  });
+  try{ localStorage.setItem('angel_tally', JSON.stringify(tallyCounts)); }catch(e){}
+  alert("✅ Zimerekebishwa: " + zilizorekebishwa + " - Sasa bonyeza 1000 na 3000 tena, zitatali.");
+  onyeshaTallyJedwali();
+}
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
@@ -2326,7 +2342,16 @@ function funguaKikapuTu(){
 // ===== TALLY - CATEGORY KUSHOTO, JEDWALI KULIA =====
 var tallyCatIliyochaguliwa = "NAFAKA";
 var tallyCounts = {};
-try{ tallyCounts = JSON.parse(localStorage.getItem('angel_tally')||'{}'); }catch(e){ tallyCounts={}; }
+try{ tallyCounts = JSON.parse(localStorage.getItem('angel_tally')||'{}'); 
+
+// Weka hii mara baada ya: tallyCounts = JSON.parse(localStorage.getItem('angel_tally')||'{}');
+Object.keys(tallyCounts).forEach(function(k){
+  if(tallyCounts[k] && typeof tallyCounts[k] === 'object'){
+    tallyCounts[k] = tallyCounts[k].count || 0;
+  }
+});
+
+}catch(e){ tallyCounts={}; }
 
 
 
@@ -2748,14 +2773,23 @@ function pelekaTallyPichaKwenyeTally(){
   if(!confirm('Peleka kwenye TALLY?')) return;
   Object.keys(tallyPichaDraft).forEach(function(key){
     var it = tallyPichaDraft[key];
-    // tallyCounts ya TALLY ya kawaida inategemea structure yake - tunaweka kwa key ile ile
-    if(!tallyCounts[key]) tallyCounts[key] = {bidhaa:it.bidhaa, kipimo:it.kipimo, count:0};
-    tallyCounts[key].count += it.count;
+    // FIX: Hifadhi NAMBAA TU - sio Object
+    // Kama tallyCounts[key] ni Object ya zamani, toa namba yake kwanza
+    var iliyopo = tallyCounts[key];
+    if(iliyopo && typeof iliyopo === 'object') iliyopo = iliyopo.count || 0;
+    if(!iliyopo) iliyopo = 0;
+    var kuongeza = (it && typeof it === 'object') ? (it.count || 0) : (it || 0);
+    tallyCounts[key] = iliyopo + kuongeza;
   });
   try{ localStorage.setItem('angel_tally', JSON.stringify(tallyCounts)); }catch(e){}
   alert('✅ Imepelekwa kwenye TALLY!');
   show('tally'); onyeshaTallyJedwali();
 }
+
+
+
+
+
 
 function futaTallyPicha(){
   tallyPichaDraft = {}; tallyPichaDataUrl = "";
